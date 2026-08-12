@@ -1,0 +1,16 @@
+{
+  "name": "Terminale Cisco IOS — Guida CCNA 200-301",
+  "short_name": "CCNA CLI",
+  "description": "Guida operativa alla CLI Cisco IOS per l'esame CCNA 200-301 v1.1: comandi, output attesi, lab a tempo e troubleshooting.",
+  "lang": "it",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0F171E",
+  "theme_color": "#0F171E",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

@@ -1,0 +1,1810 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFFFFF">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0F171E">
+<meta name="description" content="Guida operativa alla CLI Cisco IOS per l'esame CCNA 200-301 v1.1: comandi completi, output attesi, lab a tempo e metodo di troubleshooting.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Terminale Cisco IOS — Guida operativa CCNA 200-301 v1.1</title>
+<style>
+:root{
+  --ink:#101820;
+  --ink-2:#3A4A57;
+  --ink-3:#6B7C89;
+  --paper:#FFFFFF;
+  --surface:#F1F4F6;
+  --line:#D5DDE3;
+  --deep:#12395B;
+  --teal:#0E7C86;
+  --amber:#9A5B00;
+  --red:#A32C1E;
+  --term-bg:#0D1B24;
+  --term-fg:#D9E6ED;
+  --term-head-bg:#162A38;
+  --row-alt:#FAFBFC;
+  --th-bg:#101820; --th-fg:#FFFFFF;
+  --btn-bg:#101820; --btn-fg:#FFFFFF;
+  --warn-bg:#FDF7EE; --trap-bg:#FCF1EF; --key-bg:#EEF7F7; --lab-bg:#EEF2F7;
+  --svg-bg:#FFFFFF; --svg-fill:var(--svg-fill); --svg-fill-2:#FFFFFF;
+  --svg-solid:#12395B; --svg-solid-2:#0E7C86; --svg-on-solid:#FFFFFF;
+  --svg-stroke:var(--svg-stroke); --svg-ink:#101820; --svg-ink-2:#3A4A57; --svg-ink-3:#6B7C89;
+  --svg-accent:#0E7C86; --svg-amber:#9A5B00; --svg-red:#A32C1E;
+  --svg-tint-a:#DCEAF6; --svg-tint-b:#FDF0DC; --svg-tint-c:#EEF7F7;
+  --mono: ui-monospace, "Cascadia Mono", "Consolas", "DejaVu Sans Mono", monospace;
+  --sans: ui-sans-serif, system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+html[data-theme="dark"]{
+  --ink:#E4ECF2;
+  --ink-2:#A8BDCB;
+  --ink-3:#7C93A3;
+  --paper:#0F171E;
+  --surface:#18232D;
+  --line:#2C3B47;
+  --deep:#7FB3E0;
+  --teal:#4FBFC4;
+  --amber:#D9A45C;
+  --red:#E5877A;
+  --term-bg:#060F16;
+  --term-fg:#D9E6ED;
+  --term-head-bg:#10202B;
+  --row-alt:#131E27;
+  --th-bg:#24323D; --th-fg:#E4ECF2;
+  --btn-bg:#24323D; --btn-fg:#E4ECF2;
+  --warn-bg:#2A2115; --trap-bg:#2B1A18; --key-bg:#13282A; --lab-bg:#16202C;
+  --svg-bg:#131C24; --svg-fill:#1C2833; --svg-fill-2:#16202A;
+  --svg-solid:#24506F; --svg-solid-2:#14606A; --svg-on-solid:#EAF2F7;
+  --svg-stroke:#6FA8D6; --svg-ink:#E3ECF2; --svg-ink-2:#A9BECC; --svg-ink-3:#8398A7;
+  --svg-accent:#4FBFC4; --svg-amber:#D9A45C; --svg-red:#E5877A;
+  --svg-tint-a:#1E3242; --svg-tint-b:#332918; --svg-tint-c:#14312F;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:1.5rem}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--sans); font-size:16px; line-height:1.55;
+  -webkit-text-size-adjust:100%;
+}
+
+/* ---------- LAYOUT ---------- */
+.wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:2.5rem;max-width:1240px;margin:0 auto;padding:0 1.5rem}
+nav.toc{position:sticky;top:0;align-self:start;max-height:100vh;overflow-y:auto;padding:2rem 0 3rem;border-right:1px solid var(--line)}
+nav.toc h2{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin:0 0 .8rem;font-weight:700}
+nav.toc ol{list-style:none;margin:0;padding:0;counter-reset:t}
+nav.toc li{counter-increment:t;margin:0 0 .15rem}
+nav.toc a{display:block;padding:.3rem .6rem .3rem 2.2rem;position:relative;text-decoration:none;color:var(--ink-2);font-size:.84rem;border-radius:3px;line-height:1.3}
+nav.toc a::before{content:counter(t,decimal-leading-zero);position:absolute;left:.5rem;font-family:var(--mono);font-size:.7rem;color:var(--ink-3)}
+nav.toc a:hover{background:var(--surface);color:var(--deep)}
+main{padding:2rem 0 6rem;min-width:0}
+
+/* ---------- HERO ---------- */
+header.hero{border-bottom:3px solid var(--ink);padding-bottom:1.4rem;margin-bottom:2.5rem}
+.eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);font-weight:700}
+h1{font-size:clamp(1.9rem,4.2vw,2.9rem);line-height:1.05;margin:.5rem 0 .6rem;letter-spacing:-.03em;font-weight:800}
+.sub{color:var(--ink-2);max-width:60ch;margin:0}
+.metabar{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.1rem}
+.chip{font-family:var(--mono);font-size:.7rem;padding:.28rem .6rem;border:1px solid var(--line);border-radius:2px;background:var(--surface);color:var(--ink-2)}
+
+/* ---------- SECTIONS ---------- */
+section{margin:0 0 3.2rem;scroll-margin-top:1rem}
+h2{font-size:1.5rem;letter-spacing:-.02em;margin:0 0 .2rem;font-weight:750;line-height:1.15}
+h2 .num{font-family:var(--mono);font-size:.78rem;color:var(--teal);display:block;letter-spacing:.14em;margin-bottom:.35rem;font-weight:700}
+h3{font-size:1.05rem;margin:1.8rem 0 .5rem;font-weight:700;letter-spacing:-.01em}
+h4{font-size:.92rem;margin:1.2rem 0 .4rem;font-weight:700;color:var(--ink-2)}
+p{margin:.6rem 0}
+ul,ol{margin:.5rem 0;padding-left:1.3rem}
+li{margin:.28rem 0}
+code{font-family:var(--mono);font-size:.87em;background:var(--surface);padding:.1em .35em;border-radius:2px;border:1px solid var(--line)}
+.lead{color:var(--ink-2);border-left:3px solid var(--teal);padding-left:.9rem;margin:.9rem 0 1.4rem}
+
+/* ---------- TERMINALE (signature) ---------- */
+.term{margin:1rem 0 1.2rem;border-radius:4px;overflow:hidden;border:1px solid var(--term-bg);page-break-inside:avoid;break-inside:avoid}
+.term-head{display:flex;justify-content:space-between;align-items:center;background:var(--term-head-bg);color:var(--ink-3);padding:.4rem .8rem;font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase}
+.term-head .mode{font-weight:700}
+.m-user{color:#8FD3C1}.m-priv{color:#7FB3E8}.m-conf{color:#E8B96B}.m-if{color:#E39AB4}
+.term pre{margin:0;background:var(--term-bg);color:var(--term-fg);padding:.85rem 1rem;font-family:var(--mono);font-size:.8rem;line-height:1.5;overflow-x:auto;white-space:pre}
+.term .p{color:#5FA8D3}       /* prompt */
+.term .c{color:#FFFFFF;font-weight:600} /* comando */
+.term .o{color:#9DB2BF}       /* output */
+.term .k{color:#E8B96B}       /* keyword evidenziata */
+.term .n{color:#6E8B9C;font-style:italic} /* commento */
+.term .g{color:#7BC98C}       /* buono */
+.term .r{color:#E08070}       /* errore */
+
+/* ---------- BOX ---------- */
+.box{border:1px solid var(--line);border-left:4px solid var(--ink-3);padding:.8rem 1rem;margin:1.1rem 0;background:var(--surface);page-break-inside:avoid;break-inside:avoid}
+.box .t{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin-bottom:.35rem}
+.box p:last-child,.box ul:last-child{margin-bottom:0}
+.box.warn{border-left-color:var(--amber);background:var(--warn-bg)}
+.box.warn .t{color:var(--amber)}
+.box.trap{border-left-color:var(--red);background:var(--trap-bg)}
+.box.trap .t{color:var(--red)}
+.box.key{border-left-color:var(--teal);background:var(--key-bg)}
+.box.key .t{color:var(--teal)}
+.box.lab{border-left-color:var(--deep);background:var(--lab-bg)}
+.box.lab .t{color:var(--deep)}
+
+/* ---------- TABELLE ---------- */
+table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.85rem;page-break-inside:avoid;break-inside:avoid}
+th{text-align:left;background:var(--th-bg);color:var(--th-fg);padding:.45rem .6rem;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+td{padding:.42rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--row-alt)}
+td code{background:transparent;border:none;padding:0;font-size:.86em}
+.tbl-wrap{overflow-x:auto}
+
+/* ---------- SVG ---------- */
+figure{margin:1.4rem 0;page-break-inside:avoid;break-inside:avoid}
+figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);background:var(--svg-bg)}
+figcaption{font-size:.76rem;color:var(--ink-3);margin-top:.4rem;font-family:var(--mono)}
+
+/* ---------- TOOLBAR ---------- */
+.toolbar{position:fixed;right:1rem;bottom:1rem;display:flex;gap:.5rem;z-index:50}
+.toolbar button{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:.6rem .9rem;border:1px solid var(--line);background:var(--btn-bg);color:var(--btn-fg);cursor:pointer;border-radius:3px;box-shadow:0 2px 10px rgba(16,24,32,.22)}
+.toolbar button.alt{background:var(--paper);color:var(--ink)}
+.toolbar button:hover{background:var(--deep);border-color:var(--deep);color:var(--paper)}
+.toolbar button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+
+/* ---------- CHECKLIST ---------- */
+.check{list-style:none;padding-left:0}
+.check li{display:flex;gap:.6rem;align-items:flex-start;padding:.3rem 0;border-bottom:1px dotted var(--line)}
+.check li::before{content:"";flex:0 0 14px;height:14px;margin-top:.28rem;border:1.5px solid var(--ink-3);border-radius:2px}
+
+/* ---------- STAMPA ---------- */
+@media print{
+  /* La stampa ignora il tema scuro: palette chiara forzata su entrambi i temi.
+     Il selettore html[data-theme="dark"] ha la stessa specificita' della sua
+     dichiarazione originale ma viene dopo, quindi vince. */
+  :root, html[data-theme="dark"]{
+    --ink:#000; --ink-2:#222; --ink-3:#444;
+    --paper:#FFFFFF; --surface:#FFFFFF; --line:#000000;
+    --deep:#000; --teal:#000; --amber:#000; --red:#000;
+    --term-bg:#FFFFFF; --term-fg:#000000; --term-head-bg:#FFFFFF;
+    --row-alt:#FFFFFF; --th-bg:#000000; --th-fg:#FFFFFF;
+    --btn-bg:#FFFFFF; --btn-fg:#000000;
+    --warn-bg:#FFFFFF; --trap-bg:#FFFFFF; --key-bg:#FFFFFF; --lab-bg:#FFFFFF;
+    --svg-bg:#FFFFFF; --svg-fill:#F1F4F6; --svg-fill-2:#FFFFFF;
+    --svg-solid:#12395B; --svg-solid-2:#0E7C86; --svg-on-solid:#FFFFFF;
+    --svg-stroke:#12395B; --svg-ink:#101820; --svg-ink-2:#3A4A57; --svg-ink-3:#6B7C89;
+    --svg-accent:#0E7C86; --svg-amber:#9A5B00; --svg-red:#A32C1E;
+    --svg-tint-a:#DCEAF6; --svg-tint-b:#FDF0DC; --svg-tint-c:#EEF7F7;
+  }
+  @page{size:A4;margin:15mm 14mm}
+  html,body{background:#fff !important}
+  body{font-size:10.5pt;line-height:1.4;color:#000}
+  code{background:#fff;border:1px solid #999;color:#000}
+  figure svg{background:#fff}
+  .wrap{display:block;max-width:none;padding:0}
+  nav.toc,.toolbar,.noprint{display:none !important}
+  main{padding:0}
+  header.hero{border-bottom:2px solid #000}
+  h1{font-size:22pt}
+  h2{font-size:14pt;page-break-after:avoid;break-after:avoid;border-top:1px solid #000;padding-top:.5rem;margin-top:1.2rem}
+  h3,h4{page-break-after:avoid;break-after:avoid}
+  section{page-break-inside:auto;margin-bottom:1.6rem}
+  .term{border:1px solid #000}
+  .term-head{background:#fff;color:#000;border-bottom:1px solid #000}
+  .term-head .mode,.m-user,.m-priv,.m-conf,.m-if{color:#000 !important}
+  .term pre{background:#fff;color:#000;font-size:8.6pt;white-space:pre-wrap;word-break:break-word}
+  .term .p{color:#000;font-weight:700}
+  .term .c{color:#000;font-weight:700;text-decoration:none}
+  .term .o,.term .n,.term .k,.term .g,.term .r{color:#333}
+  .term .n{font-style:italic}
+  .box{background:#fff;border:1px solid #000;border-left:4px solid #000}
+  th{background:#000 !important;color:#fff !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  tr:nth-child(even) td{background:#fff}
+  table,figure,.box,.term{page-break-inside:avoid;break-inside:avoid}
+  a{color:#000;text-decoration:none}
+  .pagebreak{page-break-before:always;break-before:page}
+}
+
+@media (max-width:900px){
+  .wrap{grid-template-columns:1fr;gap:0}
+  nav.toc{position:static;max-height:none;border-right:none;border-bottom:1px solid var(--line);padding:1.2rem 0}
+  nav.toc ol{columns:2;column-gap:1rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<script>
+/* Impostato prima del render: se il sistema e' in modalita' scura la pagina
+   parte gia' scura, senza flash. Nessuno storage: la scelta manuale vale
+   per la sessione corrente. */
+(function(){
+  try{
+    var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  }catch(e){
+    document.documentElement.setAttribute('data-theme','light');
+  }
+})();
+</script>
+</head>
+<body>
+
+<div class="toolbar noprint">
+  <button class="alt" id="themeBtn" type="button" aria-pressed="false">Tema scuro</button>
+  <button onclick="window.print()">Stampa / PDF</button>
+</div>
+
+<div class="wrap">
+
+<nav class="toc noprint">
+  <h2>Indice</h2>
+  <ol>
+    <li><a href="#s1">Stato esame e finestra utile</a></li>
+    <li><a href="#s2">Ambiente di lab</a></li>
+    <li><a href="#s3">Gerarchia modalità IOS</a></li>
+    <li><a href="#s4">Velocità in CLI</a></li>
+    <li><a href="#s5">Configurazione base device</a></li>
+    <li><a href="#s6">Interfacce e stati</a></li>
+    <li><a href="#s7">VLAN, trunk, SVI</a></li>
+    <li><a href="#s8">Port security</a></li>
+    <li><a href="#s9">STP ed EtherChannel</a></li>
+    <li><a href="#s10">Routing statico e OSPF</a></li>
+    <li><a href="#s11">DHCP, NAT, NTP</a></li>
+    <li><a href="#s12">ACL</a></li>
+    <li><a href="#s13">Metodo di troubleshooting</a></li>
+    <li><a href="#s14">10 lab a tempo</a></li>
+    <li><a href="#s15">Trappole d'esame</a></li>
+    <li><a href="#s16">Piano 8 settimane</a></li>
+    <li><a href="#s17">Reference card</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<header class="hero">
+  <div class="eyebrow">Guida operativa · Cisco IOS CLI</div>
+  <h1>Il terminale Cisco, dal prompt all'esame</h1>
+  <p class="sub">Percorso pratico per arrivare a configurare e diagnosticare in CLI senza consultare appunti, con i comandi completi, gli output attesi e i punti dove la gente perde tempo nelle simulazioni.</p>
+  <div class="metabar">
+    <span class="chip">CCNA 200-301 v1.1</span>
+    <span class="chip">120 minuti · ~100-120 domande</span>
+    <span class="chip">Single-file · offline</span>
+    <span class="chip">Aggiornata 12/08/2026</span>
+  </div>
+</header>
+
+<!-- ============ 1 ============ -->
+<section id="s1">
+  <h2><span class="num">01 — Prima di tutto</span>Stato esame e finestra utile</h2>
+
+  <p class="lead">A maggio 2026 Cisco ha annunciato CCNA V2.0. L'esame nuovo entra in vigore il <strong>3 febbraio 2027</strong>. Fino a quel giorno l'esame erogato è la V1.1, ed è più semplice. Questa è la variabile che decide il tuo piano di studio, non il metodo.</p>
+
+  <div class="tbl-wrap">
+  <table>
+    <tr><th>Aspetto</th><th>V1.1 (fino al 2/2/2027)</th><th>V2.0 (dal 3/2/2027)</th></tr>
+    <tr><td>Codice esame</td><td>200-301</td><td>200-301 (invariato)</td></tr>
+    <tr><td>Troubleshooting</td><td>Marginale nei verbi del blueprint</td><td>~28% dei topic usa verbi tipo "troubleshoot" / "diagnose"</td></tr>
+    <tr><td>Livello richiesto</td><td>Molti topic solo "describe"</td><td>Diversi topic passano da "describe" a "configure", e da "configure" a "troubleshoot"</td></tr>
+    <tr><td>Materiale disponibile</td><td>Maturo, abbondante, testato</td><td>Libri ufficiali attesi verso Q4 2026</td></tr>
+  </table>
+  </div>
+
+  <div class="box key">
+    <div class="t">Conseguenza operativa</div>
+    <p>Se punti a certificarti, prenota entro gennaio 2027. Studiare V1.1 e poi rimandare significa ristudiare. Con 8-12 settimane di preparazione seria hai margine ampio partendo da agosto 2026.</p>
+  </div>
+
+  <h3>Pesi dei domini V1.1</h3>
+  <p>Il peso decide dove investi le ore. IP Connectivity è il dominio più pesante: una debolezza lì costa più di ogni altra.</p>
+
+  <div class="tbl-wrap">
+  <table>
+    <tr><th>Dominio</th><th>Peso</th><th>Contenuto CLI dominante</th></tr>
+    <tr><td>1.0 Network Fundamentals</td><td>20%</td><td>Poco CLI, molto subnetting e teoria</td></tr>
+    <tr><td>2.0 Network Access</td><td>20%</td><td>VLAN, trunk, STP, EtherChannel, WLAN</td></tr>
+    <tr><td>3.0 IP Connectivity</td><td><strong>25%</strong></td><td>Routing table, static, OSPFv2 single-area, HSRP</td></tr>
+    <tr><td>4.0 IP Services</td><td>10%</td><td>NAT, NTP, DHCP, SNMP, Syslog, QoS</td></tr>
+    <tr><td>5.0 Security Fundamentals</td><td>15%</td><td>ACL, port security, AAA, device hardening</td></tr>
+    <tr><td>6.0 Automation & Programmability</td><td>10%</td><td>REST API, JSON, controller, poco CLI</td></tr>
+  </table>
+  </div>
+
+  <div class="box warn">
+    <div class="t">Verifica tu</div>
+    <p>Percentuali e date vanno confermate sulla pagina ufficiale Cisco "Exam Topics" per il 200-301 prima di prenotare. Cisco non pubblica ufficialmente numero di domande né punteggio di sufficienza: i valori circolanti (~825/1000) sono stime della community, non dato ufficiale.</p>
+  </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2">
+  <h2><span class="num">02 — Setup</span>Ambiente di lab</h2>
+
+  <p class="lead">Il 90% delle ore di preparazione CLI si fa in Packet Tracer. Non serve hardware.</p>
+
+  <div class="tbl-wrap">
+  <table>
+    <tr><th>Strumento</th><th>Quando usarlo</th><th>Limite da conoscere</th></tr>
+    <tr><td><strong>Cisco Packet Tracer</strong></td><td>Default per tutto il CCNA. Gratuito con account Cisco Networking Academy.</td><td>IOS simulato: alcuni comandi non esistono o hanno output semplificato. Rispecchia comunque l'ambiente della sim d'esame.</td></tr>
+    <tr><td><strong>GNS3 / EVE-NG</strong></td><td>Se vuoi IOS reale su immagini virtuali.</td><td>Richiede immagini IOS legali e più RAM. Non necessario per superare l'esame.</td></tr>
+    <tr><td><strong>Cisco Modeling Labs (CML)</strong></td><td>Alternativa a pagamento, IOS-XE reale.</td><td>Costo annuale. Sovradimensionato per CCNA.</td></tr>
+    <tr><td><strong>Hardware usato</strong></td><td>Solo se ti serve la manualità su console fisica.</td><td>Rumore, consumo, IOS vecchi. Il ROI è basso rispetto a Packet Tracer.</td></tr>
+  </table>
+  </div>
+
+  <h3>Accesso console: come ci si collega davvero</h3>
+  <p>In esame non ti chiedono di cablare, ma la domanda teorica sull'accesso out-of-band c'è. Su hardware reale:</p>
+  <ul>
+    <li><strong>Cavo rollover</strong> RJ-45 → seriale DB-9, oppure USB → mini-USB sui device moderni</li>
+    <li>Terminale: PuTTY / Tera Term, connessione <strong>Serial</strong> su COMx</li>
+    <li>Parametri standard: <code>9600 8 N 1</code>, flow control <code>None</code></li>
+    <li>La console funziona anche senza configurazione IP: è la via d'accesso quando il device è nuovo o hai perso la rete di gestione</li>
+  </ul>
+
+  <div class="box">
+    <div class="t">Distinzione che chiedono</div>
+    <p><strong>Console</strong> = accesso out-of-band, fisico, non dipende dalla rete. <strong>Telnet/SSH su VTY</strong> = accesso in-band, richiede IP raggiungibile e config funzionante. Se la rete è rotta, resta solo la console.</p>
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3">
+  <h2><span class="num">03 — Fondamenta</span>Gerarchia delle modalità IOS</h2>
+
+  <p class="lead">Ogni errore "Invalid input detected" in esame nasce da una cosa sola: sei nella modalità sbagliata. Impara a leggere il prompt prima di imparare i comandi.</p>
+
+  <figure>
+    <svg viewBox="0 0 760 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagramma della gerarchia delle modalità IOS">
+      <style>
+        .bx{fill:var(--svg-fill);stroke:var(--svg-stroke);stroke-width:1.5}
+        .bx2{fill:var(--svg-fill-2);stroke:var(--svg-accent);stroke-width:1.5}
+        .lbl{font-family:ui-monospace,Consolas,monospace;font-size:13px;fill:var(--svg-ink);font-weight:700}
+        .dsc{font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;fill:var(--svg-ink-2)}
+        .cmd{font-family:ui-monospace,Consolas,monospace;font-size:11px;fill:var(--svg-accent);font-weight:700}
+        .ar{stroke:var(--svg-stroke);stroke-width:1.5;fill:none;marker-end:url(#a)}
+        .ar2{stroke:var(--svg-amber);stroke-width:1.3;fill:none;stroke-dasharray:4 3;marker-end:url(#b)}
+      </style>
+      <defs>
+        <marker id="a" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" style="fill:var(--svg-stroke)"/></marker>
+        <marker id="b" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" style="fill:var(--svg-amber)"/></marker>
+      </defs>
+
+      <rect class="bx" x="30" y="20" width="240" height="52" rx="3"/>
+      <text class="lbl" x="45" y="42">Router&gt;</text>
+      <text class="dsc" x="45" y="60">User EXEC — solo comandi di lettura base</text>
+
+      <path class="ar" d="M150,72 L150,102"/>
+      <text class="cmd" x="158" y="92">enable</text>
+
+      <rect class="bx" x="30" y="105" width="240" height="52" rx="3"/>
+      <text class="lbl" x="45" y="127">Router#</text>
+      <text class="dsc" x="45" y="145">Privileged EXEC — tutti gli show, debug, copy</text>
+
+      <path class="ar" d="M150,157 L150,187"/>
+      <text class="cmd" x="158" y="177">configure terminal</text>
+
+      <rect class="bx" x="30" y="190" width="240" height="52" rx="3"/>
+      <text class="lbl" x="45" y="212">Router(config)#</text>
+      <text class="dsc" x="45" y="230">Global config — modifica la running-config</text>
+
+      <path class="ar" d="M150,242 L150,272"/>
+      <path class="ar" d="M150,272 L410,272"/>
+      <path class="ar" d="M150,272 L410,318"/>
+      <path class="ar" d="M150,272 L410,364"/>
+
+      <rect class="bx2" x="410" y="188" width="320" height="46" rx="3"/>
+      <text class="lbl" x="424" y="208">Router(config-if)#</text>
+      <text class="dsc" x="424" y="224">interface gi0/0 — IP, shutdown, switchport</text>
+
+      <rect class="bx2" x="410" y="250" width="320" height="46" rx="3"/>
+      <text class="lbl" x="424" y="270">Router(config-line)#</text>
+      <text class="dsc" x="424" y="286">line console 0 / line vty 0 15 — accesso</text>
+
+      <rect class="bx2" x="410" y="312" width="320" height="46" rx="3"/>
+      <text class="lbl" x="424" y="332">Router(config-router)#</text>
+      <text class="dsc" x="424" y="348">router ospf 1 — network, router-id</text>
+
+      <rect class="bx2" x="410" y="374" width="320" height="20" rx="3"/>
+      <text class="dsc" x="424" y="388">config-vlan · config-subif · config-std-nacl …</text>
+
+      <path class="ar2" d="M28,216 C0,180 0,140 28,124"/>
+      <text class="cmd" x="8" y="270" transform="rotate(-90 8 270)">exit / end (Ctrl+Z)</text>
+    </svg>
+    <figcaption>Il prompt è l'unica fonte di verità: leggilo prima di digitare.</figcaption>
+  </figure>
+
+  <div class="term">
+    <div class="term-head"><span>navigazione modalità</span><span class="mode m-conf">config</span></div>
+<pre><span class="p">Switch&gt;</span> <span class="c">enable</span>
+<span class="p">Switch#</span> <span class="c">configure terminal</span>
+<span class="o">Enter configuration commands, one per line.  End with CNTL/Z.</span>
+<span class="p">Switch(config)#</span> <span class="c">interface gigabitEthernet 0/1</span>
+<span class="p">Switch(config-if)#</span> <span class="c">exit</span>              <span class="n">! sale di un livello</span>
+<span class="p">Switch(config)#</span> <span class="c">line vty 0 15</span>
+<span class="p">Switch(config-line)#</span> <span class="c">end</span>              <span class="n">! torna direttamente a privileged EXEC</span>
+<span class="p">Switch#</span></pre>
+  </div>
+
+  <div class="box key">
+    <div class="t">Il comando "do"</div>
+    <p>Da qualsiasi modalità di configurazione puoi eseguire un comando EXEC anteponendo <code>do</code>. Ti risparmia decine di <code>end</code> + <code>configure terminal</code> nelle sim a tempo.</p>
+  </div>
+
+  <div class="term">
+    <div class="term-head"><span>do — verifica senza uscire dalla config</span><span class="mode m-if">config-if</span></div>
+<pre><span class="p">Switch(config-if)#</span> <span class="c">do show ip interface brief</span>
+<span class="p">Switch(config-if)#</span> <span class="c">do show running-config | section interface</span>
+<span class="p">Switch(config-if)#</span> <span class="c">do write memory</span>       <span class="n">! salva senza lasciare la modalità</span></pre>
+  </div>
+
+  <h3>Running-config e startup-config</h3>
+  <p>Sono due file distinti. Confonderli è l'errore che costa punti nelle sim che chiedono esplicitamente di salvare.</p>
+
+  <div class="tbl-wrap">
+  <table>
+    <tr><th>File</th><th>Dove sta</th><th>Effetto</th><th>Comando</th></tr>
+    <tr><td>running-config</td><td>RAM</td><td>Attiva subito, persa al riavvio</td><td><code>show running-config</code></td></tr>
+    <tr><td>startup-config</td><td>NVRAM</td><td>Caricata al boot</td><td><code>show startup-config</code></td></tr>
+    <tr><td colspan="4"><code>copy running-config startup-config</code> — abbreviabile in <code>copy run start</code> o <code>write memory</code> / <code>wr</code></td></tr>
+    <tr><td colspan="4"><code>erase startup-config</code> + <code>reload</code> — riporta il device a default (utile per rifare un lab da zero)</td></tr>
+  </table>
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4">
+  <h2><span class="num">04 — Il moltiplicatore</span>Velocità in CLI</h2>
+
+  <p class="lead">Questa è la sezione con il ritorno più alto per ora investita. Le sim d'esame si perdono per lentezza, non per ignoranza. Chi digita comandi completi e naviga con le frecce perde 3-4 minuti a sim.</p>
+
+  <h3>Il sistema di help: come ricostruire un comando che non ricordi</h3>
+
+  <div class="term">
+    <div class="term-head"><span>help contestuale</span><span class="mode m-conf">config</span></div>
+<pre><span class="p">Switch(config)#</span> <span class="c">sw?</span>
+<span class="o">switchport</span>
+<span class="n">! ? attaccato: elenca i comandi che iniziano così</span>
+
+<span class="p">Switch(config-if)#</span> <span class="c">switchport ?</span>
+<span class="o">  access      Set access mode characteristics of the interface
+  mode        Set trunking mode of the interface
+  nonegotiate Device will not engage in negotiation protocol
+  port-security  Security related command
+  trunk       Set trunking characteristics of the interface</span>
+<span class="n">! ? staccato: elenca le opzioni successive possibili</span>
+
+<span class="p">Switch(config-if)#</span> <span class="c">switchport mode ?</span>
+<span class="o">  access   Set trunking mode to ACCESS unconditionally
+  dynamic  Set trunking mode to dynamically negotiate
+  trunk    Set trunking mode to TRUNK unconditionally</span>
+
+<span class="p">Switch(config-if)#</span> <span class="c">switchport mode acc&lt;TAB&gt;</span>
+<span class="p">Switch(config-if)#</span> <span class="c">switchport mode access</span></pre>
+  </div>
+
+  <div class="box key">
+    <div class="t">Metodo dei 3 punti interrogativi</div>
+    <p>Non memorizzare la sintassi completa. Memorizza la <strong>prima parola</strong> del comando. Il resto lo ricostruisci con <code>?</code> in 5 secondi. Vale in esame: l'help è disponibile nelle sim.</p>
+  </div>
+
+  <h3>Abbreviazioni: quanto puoi tagliare</h3>
+  <p>IOS accetta qualsiasi abbreviazione non ambigua. Queste sono quelle che userai centinaia di volte:</p>
+
+  <div class="tbl-wrap">
+  <table>
+    <tr><th>Completo</th><th>Abbreviato</th><th>Note</th></tr>
+    <tr><td><code>configure terminal</code></td><td><code>conf t</code></td><td></td></tr>
+    <tr><td><code>show running-config</code></td><td><code>sh run</code></td><td></td></tr>
+    <tr><td><code>show ip interface brief</code></td><td><code>sh ip int br</code></td><td>Il comando più usato in assoluto</td></tr>
+    <tr><td><code>interface gigabitEthernet 0/1</code></td><td><code>int gi0/1</code></td><td>Lo spazio dopo il tipo è opzionale</td></tr>
+    <tr><td><code>copy running-config startup-config</code></td><td><code>wr</code></td><td><code>write memory</code> è deprecato ma funziona ovunque</td></tr>
+    <tr><td><code>no shutdown</code></td><td><code>no shut</code></td><td></td></tr>
+    <tr><td><code>show interfaces status</code></td><td><code>sh int status</code></td><td>Solo switch</td></tr>
+    <tr><td><code>show spanning-tree</code></td><td><code>sh span</code></td><td></td></tr>
+  </table>
+  </div>
+
+  <div class="box trap">
+    <div class="t">Attenzione</div>
+    <p><code>sh</code> da solo in config mode significa <code>shutdown</code>, non <code>show</code>. In <code>config-if</code> digitare <code>sh</code> e Invio ti spegne l'interfaccia. Usa <code>do sh</code> per gli show dalla config mode.</p>
+  </div>
+
+  <h3>Scorciatoie da tastiera — da memorizzare a fondo</h3>
+
+  <div class="tbl-wrap">
+  <table>
+    <tr><th>Tasto</th><th>Effetto</th><th>Quando serve</th></tr>
+    <tr><td><code>Tab</code></td><td>Completa la parola</td><td>Sempre</td></tr>
+    <tr><td><code>↑</code> / <code>Ctrl+P</code></td><td>Comando precedente</td><td>Ripetere show dopo una modifica</td></tr>
+    <tr><td><code>↓</code> / <code>Ctrl+N</code></td><td>Comando successivo</td><td></td></tr>
+    <tr><td><code>Ctrl+A</code></td><td>Inizio riga</td><td>Aggiungere <code>do</code> o <code>no</code> davanti</td></tr>
+    <tr><td><code>Ctrl+E</code></td><td>Fine riga</td><td></td></tr>
+    <tr><td><code>Ctrl+W</code></td><td>Cancella parola precedente</td><td>Correggere l'ultimo parametro</td></tr>
+    <tr><td><code>Ctrl+U</code></td><td>Cancella tutta la riga</td><td>Ricominciare senza backspace</td></tr>
+    <tr><td><code>Ctrl+Z</code></td><td>Esci da config → privileged EXEC</td><td>Equivale a <code>end</code></td></tr>
+    <tr><td><code>Ctrl+Shift+6</code></td><td>Interrompe (break)</td><td>Fermare un ping esteso o un traceroute che non termina</td></tr>
+    <tr><td><code>Spazio</code></td><td>Pagina successiva su <code>--More--</code></td><td></td></tr>
+    <tr><td><code>Invio</code></td><td>Riga successiva su <code>--More--</code></td><td></td></tr>
+  </table>
+  </div>
+
+  <h3>Filtri di output — il vero acceleratore</h3>
+  <p>Un <code>show running-config</code> completo sono 200 righe da leggere. Filtrare significa trovare l'errore in 3 secondi.</p>
+
+  <div class="term">
+    <div class="term-head"><span>pipe filters</span><span class="mode m-priv">privileged</span></div>
+<pre><span class="p">R1#</span> <span class="c">show running-config | section ospf</span>
+<span class="o">router ospf 1
+ router-id 1.1.1.1
+ network 10.0.0.0 0.0.0.255 area 0</span>
+<span class="n">! section = tutto il blocco di configurazione che contiene la parola</span>
+
+<span class="p">R1#</span> <span class="c">show running-config | include ip address</span>
+<span class="o"> ip address 10.0.0.1 255.255.255.252
+ ip address 192.168.10.1 255.255.255.0</span>
+<span class="n">! include = solo le righe che contengono la stringa</span>
+
+<span class="p">R1#</span> <span class="c">show ip interface brief | exclude unassigned</span>
+<span class="n">! exclude = nasconde le righe che contengono la stringa</span>
+
+<span class="p">R1#</span> <span class="c">show running-config | begin line vty</span>
+<span class="n">! begin = mostra da quella riga fino alla fine</span>
+
+<span class="p">R1#</span> <span class="c">show ip route | include 192.168</span>
+<span class="p">R1#</span> <span class="c">show interfaces | include line protocol|errors</span></pre>
+  </div>
+
+  <div class="box key">
+    <div class="t">Esercizio da fare oggi</div>
+    <p>Apri Packet Tracer, configura un router qualsiasi, poi rispondi a queste tre domande usando <strong>solo</strong> comandi filtrati, senza mai leggere un <code>show run</code> completo: quali interfacce hanno un IP? Che router-id ha OSPF? Quali ACL sono applicate e dove? Ripetilo finché non ci pensi.</p>
+  </div>
+
+  <h3>History</h3>
+  <div class="term">
+    <div class="term-head"><span>storico comandi</span><span class="mode m-priv">privileged</span></div>
+<pre><span class="p">R1#</span> <span class="c">show history</span>
+<span class="o">  enable
+  configure terminal
+  show ip interface brief</span>
+
+<span class="p">R1#</span> <span class="c">terminal history size 50</span>   <span class="n">! default 10, alzalo a inizio lab</span></pre>
+  </div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5" class="pagebreak">
+  <h2><span class="num">05 — Baseline</span>Configurazione base di un device</h2>
+
+  <p class="lead">Questa sequenza va imparata a memoria e digitata a occhi chiusi in meno di 3 minuti. È la base di quasi ogni sim e ricorre identica su router e switch.</p>
+
+  <div class="term">
+    <div class="term-head"><span>baseline completa — switch o router</span><span class="mode m-conf">config</span></div>
+<pre><span class="p">Switch&gt;</span> <span class="c">enable</span>
+<span class="p">Switch#</span> <span class="c">configure terminal</span>
+
+<span class="n">! --- Identità e comfort ---</span>
+<span class="p">Switch(config)#</span> <span class="c">hostname SW1</span>
+<span class="p">SW1(config)#</span> <span class="c">no ip domain-lookup</span>
+<span class="n">! evita l'attesa di 30s quando sbagli a digitare un comando</span>
+
+<span class="n">! --- Password ---</span>
+<span class="p">SW1(config)#</span> <span class="c">enable secret Cisco123!</span>
+<span class="n">! secret = hash, enable password = testo debole. In esame usa SEMPRE secret.</span>
+<span class="p">SW1(config)#</span> <span class="c">service password-encryption</span>
+<span class="n">! cifra (debolmente, tipo 7) le password rimaste in chiaro</span>
+
+<span class="n">! --- Console ---</span>
+<span class="p">SW1(config)#</span> <span class="c">line console 0</span>
+<span class="p">SW1(config-line)#</span> <span class="c">password Console123</span>
+<span class="p">SW1(config-line)#</span> <span class="c">login</span>
+<span class="p">SW1(config-line)#</span> <span class="c">logging synchronous</span>
+<span class="n">! impedisce ai messaggi di log di spezzare la riga che stai digitando</span>
+<span class="p">SW1(config-line)#</span> <span class="c">exec-timeout 10 0</span>
+<span class="p">SW1(config-line)#</span> <span class="c">exit</span>
+
+<span class="n">! --- SSH (VTY) ---</span>
+<span class="p">SW1(config)#</span> <span class="c">username admin privilege 15 secret Admin123!</span>
+<span class="p">SW1(config)#</span> <span class="c">ip domain-name lab.local</span>
+<span class="p">SW1(config)#</span> <span class="c">crypto key generate rsa modulus 1024</span>
+<span class="p">SW1(config)#</span> <span class="c">ip ssh version 2</span>
+<span class="p">SW1(config)#</span> <span class="c">line vty 0 15</span>
+<span class="p">SW1(config-line)#</span> <span class="c">login local</span>
+<span class="p">SW1(config-line)#</span> <span class="c">transport input ssh</span>
+<span class="p">SW1(config-line)#</span> <span class="c">exec-timeout 10 0</span>
+<span class="p">SW1(config-line)#</span> <span class="c">exit</span>
+
+<span class="n">! --- Banner ---</span>
+<span class="p">SW1(config)#</span> <span class="c">banner motd #Accesso riservato al personale autorizzato#</span>
+
+<span class="n">! --- Salvataggio ---</span>
+<span class="p">SW1(config)#</span> <span class="c">end</span>
+<span class="p">SW1#</span> <span class="c">copy running-config startup-config</span></pre>
+  </div>
+
+  <div class="box trap">
+    <div class="t">Ordine obbligato per SSH</div>
+    <p>La generazione della chiave RSA fallisce se non hai già impostato <strong>hostname</strong> e <strong>ip domain-name</strong>: la chiave si chiama <code>hostname.domain</code>. Se ti dà errore, hai saltato uno dei due. Inoltre <code>login local</code> senza uno <code>username</code> configurato ti chiude fuori dal device.</p>
+  </div>
+
+  <h3>Le quattro combinazioni di autenticazione VTY</h3>
+  <div class="tbl-wrap">
+  <table>
+    <tr><th>Config</th><th>Cosa chiede al login</th><th>Uso</th></tr>
+    <tr><td><code>login</code> + <code>password X</code></td><td>Solo password</td><td>Telnet legacy. Non usare con SSH.</td></tr>
+    <tr><td><code>login local</code></td><td>Username + password dal database locale</td><td><strong>Obbligatorio per SSH</strong></td></tr>
+    <tr><td><code>no login</code></td><td>Nessuna autenticazione</td><td>Mai in produzione</td></tr>
+    <tr><td><code>login authentication &lt;lista&gt;</code></td><td>AAA (RADIUS/TACACS+)</td><td>Solo concettuale a livello CCNA</td></tr>
+  </table>
+  </div>
+
+  <h3>Gestione remota di uno switch L2</h3>
+  <p>Uno switch di livello 2 non instrada. Per raggiungerlo in SSH serve un'interfaccia virtuale e un default gateway:</p>
+
+  <div class="term">
+    <div class="term-head"><span>SVI di gestione</span><span class="mode m-conf">config</span></div>
+<pre><span class="p">SW1(config)#</span> <span class="c">interface vlan 99</span>
+<span class="p">SW1(config-if)#</span> <span class="c">ip address 192.168.99.10 255.255.255.0</span>
+<span class="p">SW1(config-if)#</span> <span class="c">no shutdown</span>
+<span class="p">SW1(config-if)#</span> <span class="c">exit</span>
+<span class="p">SW1(config)#</span> <span class="c">ip default-gateway 192.168.99.1</span>
+<span class="n">! ip default-gateway serve SOLO su switch L2 senza ip routing attivo</span>
+
+<span class="p">SW1#</span> <span class="c">show ip interface brief | include Vlan</span>
+<span class="o">Vlan99   192.168.99.10   YES manual  up   up</span></pre>
+  </div>
+
+  <div class="box warn">
+    <div class="t">Perché la SVI resta down</div>
+    <p>Una SVI va <code>up/up</code> solo se: la VLAN esiste nel database, almeno una porta attiva è in quella VLAN (o un trunk la trasporta), e hai dato <code>no shutdown</code>. Tre condizioni, tutte necessarie. È una domanda d'esame ricorrente.</p>
+  </div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6">
+  <h2><span class="num">06 — Layer 1-2</span>Interfacce e lettura degli stati</h2>
+
+  <p class="lead">Saper leggere <code>show ip interface brief</code> è metà del troubleshooting d'esame. Le due colonne di stato dicono esattamente a che livello è il problema.</p>
+
+  <div class="tbl-wrap">
+  <table>
+    <tr><th>Status / Protocol</th><th>Significato</th><th>Causa tipica</th><th>Primo comando</th></tr>
+    <tr><td><code>administratively down / down</code></td><td>Interfaccia spenta via config</td><td>Manca il <code>no shutdown</code></td><td><code>no shutdown</code></td></tr>
+    <tr><td><code>down / down</code></td><td>Problema fisico (Layer 1)</td><td>Cavo scollegato o sbagliato, lato remoto spento, speed/duplex incompatibili</td><td><code>show interfaces gi0/1</code></td></tr>
+    <tr><td><code>up / down</code></td><td>Layer 1 ok, Layer 2 no</td><td>Encapsulation mismatch, clock rate assente su seriale DCE, keepalive</td><td><code>show interfaces gi0/1</code> → riga encapsulation</td></tr>
+    <tr><td><code>up / up</code></td><td>Operativa</td><td>Se non passa traffico, il problema è L3+ (routing, ACL, NAT)</td><td><code>show ip route</code></td></tr>
+  </table>
+  </div>
+
+  <div class="term">
+    <div class="term-head"><span>configurazione interfaccia router</span><span class="mode m-if">config-if</span></div>
+<pre><span class="p">R1(config)#</span> <span class="c">interface gigabitEthernet 0/0</span>
+<span class="p">R1(config-if)#</span> <span class="c">description LAN-UFFICI-VLAN10</span>
+<span class="p">R1(config-if)#</span> <span class="c">ip address 192.168.10.1 255.255.255.0</span>
+<span class="p">R1(config-if)#</span> <span class="c">no shutdown</span>
+<span class="p">R1(config-if)#</span> <span class="c">exit</span>
+
+<span class="n">! Configurare più interfacce insieme</span>
+<span class="p">R1(config)#</span> <span class="c">interface range gigabitEthernet 0/0 - 1</span>
+<span class="p">R1(config-if-range)#</span> <span class="c">no shutdown</span>
+
+<span class="n">! Su switch: range non contiguo</span>
+<span class="p">SW1(config)#</span> <span class="c">interface range fa0/1 - 8 , fa0/12 , gi0/1</span></pre>
+  </div>
+
+  <div class="box trap">
+    <div class="t">Differenza che fa perdere punti</div>
+    <p>Sui <strong>router</strong> le interfacce sono <code>shutdown</code> di default: senza <code>no shutdown</code> non funziona nulla. Sugli <strong>switch</strong> le porte sono attive di default. Metà dei lab "non funzionanti" sono un <code>no shutdown</code> mancante su un router.</p>
+  </div>
+
+  <h3>Leggere show interfaces per la diagnosi</h3>
+  <div class="term">
+    <div class="term-head"><span>show interfaces — righe che contano</span><span class="mode m-priv">privileged</span></div>
+<pre><span class="p">SW1#</span> <span class="c">show interfaces gigabitEthernet 0/1</span>
+<span class="o">GigabitEthernet0/1 is <span class="g">up</span>, line protocol is <span class="g">up</span> (connected)
+  Hardware is Gigabit Ethernet, address is 000a.f425.1101
+  MTU 1500 bytes, BW 1000000 Kbit, DLY 10 usec
+  <span class="k">Full-duplex, 1000Mb/s</span>, media type is 10/100/1000BaseTX
+     5023 packets input, 623015 bytes
+     <span class="r">0 input errors, 0 CRC, 0 frame</span>, 0 overrun
+     <span class="r">0 output errors, 0 collisions</span>, 0 interface resets</span></pre>
+  </div>
+
+  <div class="tbl-wrap">
+  <table>
+    <tr><th>Contatore in crescita</th><th>Diagnosi</th></tr>
+    <tr><td><code>CRC</code> + <code>input errors</code></td><td>Cavo danneggiato, interferenza, lunghezza eccessiva</td></tr>
+    <tr><td><code>collisions</code> + <code>late collisions</code></td><td>Duplex mismatch (un lato full, l'altro half)</td></tr>
+    <tr><td><code>runts</code> / <code>giants</code></td><td>Frame malformati, spesso duplex o MTU</td></tr>
+    <tr><td><code>interface resets</code></td><td>Link instabile, cavo o SFP</td></tr>
+  </table>
+  </div>
+
+  <div class="term">
+    <div class="term-head"><span>vista sintetica switch</span><span class="mode m-priv">privileged</span></div>
+<pre><span class="p">SW1#</span> <span class="c">show interfaces status</span>
+<span class="o">Port    Name              Status       Vlan   Duplex  Speed Type
+Fa0/1   PC-Uffici         connected    10     a-full  a-100 10/100BaseTX
+Fa0/2                     notconnect   10       auto   auto 10/100BaseTX
+Fa0/3                     <span class="r">err-disabled</span>  10     auto   auto 10/100BaseTX
+Gi0/1   UPLINK-SW2        connected    trunk   full  a-1000 10/100/1000BaseTX</span>
+
+<span class="n">! err-disabled = port security o BPDU guard hanno spento la porta</span>
+<span class="p">SW1#</span> <span class="c">show interfaces status err-disabled</span></pre>
+  </div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7" class="pagebreak">
+  <h2><span class="num">07 — Network Access</span>VLAN, trunk e SVI</h2>
+
+  <p class="lead">Blocco più frequente nelle sim insieme a OSPF. La logica: la porta access appartiene a una VLAN, la porta trunk le trasporta tutte taggate tranne la native.</p>
+
+  <figure>
+    <svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Topologia VLAN con trunk 802.1Q">
+      <style>
+        .dev{fill:var(--svg-solid)}.devt{fill:var(--svg-on-solid);font-family:ui-monospace,Consolas,monospace;font-size:12px;font-weight:700}
+        .pc{fill:var(--svg-fill);stroke:var(--svg-ink-2);stroke-width:1.3}
+        .pct{font-family:ui-monospace,Consolas,monospace;font-size:10px;fill:var(--svg-ink)}
+        .ln{stroke:var(--svg-ink-2);stroke-width:1.5}
+        .trk{stroke:var(--svg-accent);stroke-width:3}
+        .tag{font-family:ui-monospace,Consolas,monospace;font-size:10px;fill:var(--svg-accent);font-weight:700}
+        .v10{fill:var(--svg-tint-a);stroke:var(--svg-stroke);stroke-width:1.2}
+        .v20{fill:var(--svg-tint-b);stroke:var(--svg-amber);stroke-width:1.2}
+        .cap{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10px;fill:var(--svg-ink-3)}
+      </style>
+      <rect class="dev" x="130" y="120" width="120" height="42" rx="3"/>
+      <text class="devt" x="165" y="146">SW1</text>
+      <rect class="dev" x="510" y="120" width="120" height="42" rx="3"/>
+      <text class="devt" x="545" y="146">SW2</text>
+
+      <line class="trk" x1="250" y1="141" x2="510" y2="141"/>
+      <rect x="318" y="112" width="126" height="20" style="fill:var(--svg-fill-2);stroke:var(--svg-accent)" stroke-width="1"/>
+      <text class="tag" x="326" y="126">TRUNK 802.1Q</text>
+      <text class="cap" x="300" y="164">Gi0/1 ↔ Gi0/1 · allowed 10,20,99 · native 99</text>
+
+      <rect class="v10" x="20" y="40" width="96" height="34" rx="3"/>
+      <text class="pct" x="32" y="61">PC-A vlan10</text>
+      <line class="ln" x1="116" y1="57" x2="150" y2="122"/>
+      <text class="cap" x="112" y="98">Fa0/1</text>
+
+      <rect class="v20" x="20" y="210" width="96" height="34" rx="3"/>
+      <text class="pct" x="32" y="231">PC-B vlan20</text>
+      <line class="ln" x1="116" y1="227" x2="150" y2="162"/>
+      <text class="cap" x="112" y="196">Fa0/9</text>
+
+      <rect class="v10" x="644" y="40" width="96" height="34" rx="3"/>
+      <text class="pct" x="656" y="61">PC-C vlan10</text>
+      <line class="ln" x1="644" y1="57" x2="610" y2="122"/>
+      <text class="cap" x="620" y="98">Fa0/1</text>
+
+      <rect class="v20" x="644" y="210" width="96" height="34" rx="3"/>
+      <text class="pct" x="656" y="231">PC-D vlan20</text>
+      <line class="ln" x1="644" y1="227" x2="610" y2="162"/>
+      <text class="cap" x="620" y="196">Fa0/9</text>
+
+      <text class="cap" x="20" y="285">PC-A parla con PC-C (stessa VLAN, attraverso il trunk). PC-A NON parla con PC-B senza un router o uno switch L3.</text>
+    </svg>
+    <figcaption>Il trunk trasporta più VLAN sullo stesso cavo aggiungendo un tag 802.1Q da 4 byte.</figcaption>
+  </figure>
+
+  <div class="term">
+    <div class="term-head"><span>VLAN e porte access</span><span class="mode m-conf">config</span></div>
+<pre><span class="p">SW1(config)#</span> <span class="c">vlan 10</span>
+<span class="p">SW1(config-vlan)#</span> <span class="c">name UFFICI</span>
+<span class="p">SW1(config-vlan)#</span> <span class="c">vlan 20</span>
+<span class="p">SW1(config-vlan)#</span> <span class="c">name PRODUZIONE</span>
+<span class="p">SW1(config-vlan)#</span> <span class="c">vlan 99</span>
+<span class="p">SW1(config-vlan)#</span> <span class="c">name NATIVE-MGMT</span>
+<span class="p">SW1(config-vlan)#</span> <span class="c">exit</span>
+
+<span class="p">SW1(config)#</span> <span class="c">interface range fastEthernet 0/1 - 8</span>
+<span class="p">SW1(config-if-range)#</span> <span class="c">switchport mode access</span>
+<span class="p">SW1(config-if-range)#</span> <span class="c">switchport access vlan 10</span>
+<span class="p">SW1(config-if-range)#</span> <span class="c">exit</span>
+
+<span class="p">SW1(config)#</span> <span class="c">interface range fastEthernet 0/9 - 16</span>
+<span class="p">SW1(config-if-range)#</span> <span class="c">switchport mode access</span>
+<span class="p">SW1(config-if-range)#</span> <span class="c">switchport access vlan 20</span></pre>
+  </div>
+
+  <div class="term">
+    <div class="term-head"><span>trunk</span><span class="mode m-if">config-if</span></div>
+<pre><span class="p">SW1(config)#</span> <span class="c">interface gigabitEthernet 0/1</span>
+<span class="p">SW1(config-if)#</span> <span class="c">switchport trunk encapsulation dot1q</span>
+<span class="n">! solo su switch che supportano anche ISL; su molti modelli il comando non esiste</span>
+<span class="p">SW1(config-if)#</span> <span class="c">switchport mode trunk</span>
+<span class="p">SW1(config-if)#</span> <span class="c">switchport trunk native vlan 99</span>
+<span class="p">SW1(config-if)#</span> <span class="c">switchport trunk allowed vlan 10,20,99</span>
+<span class="p">SW1(config-if)#</span> <span class="c">switchport nonegotiate</span>
+<span class="n">! disabilita DTP: buona pratica di sicurezza</span></pre>
+  </div>
+
+  <div class="box trap">
+    <div class="t">Trappola: allowed vlan sovrascrive</div>
+    <p><code>switchport trunk allowed vlan 30</code> <strong>sostituisce</strong> l'elenco, non lo estende: le VLAN 10 e 20 spariscono e il traffico si interrompe. Per aggiungere serve <code>switchport trunk allowed vlan add 30</code>. Esistono anche <code>remove</code>, <code>all</code>, <code>except</code>.</p>
+  </div>
+
+  <div class="term">
+    <div class="term-head"><span>verifica VLAN e trunk</span><span class="mode m-priv">privileged</span></div>
+<pre><span class="p">SW1#</span> <span class="c">show vlan brief</span>
+<span class="o">VLAN Name          Status    Ports
+---- ------------- --------- -------------------------------
+1    default       active    Fa0/17, Fa0/18, Fa0/19
+10   UFFICI        active    Fa0/1, Fa0/2, Fa0/3, Fa0/4
+20   PRODUZIONE    active    Fa0/9, Fa0/10
+99   NATIVE-MGMT   active</span>
+<span class="n">! le porte trunk NON compaiono qui: non appartengono a una VLAN</span>
+
+<span class="p">SW1#</span> <span class="c">show interfaces trunk</span>
+<span class="o">Port    Mode  Encapsulation  Status    Native vlan
+Gi0/1   on    802.1q         trunking  <span class="k">99</span>
+
+Port    Vlans allowed on trunk
+Gi0/1   <span class="k">10,20,99</span>
+
+Port    Vlans allowed and active in management domain
+Gi0/1   10,20,99
+
+Port    Vlans in spanning tree forwarding state and not pruned
+Gi0/1   10,20,99</span>
+
+<span class="p">SW1#</span> <span class="c">show interfaces gi0/1 switchport</span>
+<span class="p">SW1#</span> <span class="c">show mac address-table</span></pre>
+  </div>
+
+  <div class="box warn">
+    <div class="t">Native VLAN mismatch</div>
+    <p>Se i due lati del trunk hanno native VLAN diverse, CDP genera l'errore <code>%CDP-4-NATIVE_VLAN_MISMATCH</code> e il traffico untagged finisce nella VLAN sbagliata. Il trunk resta <code>up</code>: il sintomo è connettività parziale, non link down. Verifica con <code>show interfaces trunk</code> su entrambi.</p>
+  </div>
+
+  <h3>Inter-VLAN routing: router-on-a-stick</h3>
+  <div class="term">
+    <div class="term-head"><span>subinterfacce 802.1Q sul router</span><span class="mode m-conf">config</span></div>
+<pre><span class="p">R1(config)#</span> <span class="c">interface gigabitEthernet 0/0</span>
+<span class="p">R1(config-if)#</span> <span class="c">no ip address</span>
+<span class="p">R1(config-if)#</span> <span class="c">no shutdown</span>
+<span class="n">! l'interfaccia fisica va accesa ma resta senza IP</span>
+<span class="p">R1(config-if)#</span> <span class="c">exit</span>
+
+<span class="p">R1(config)#</span> <span class="c">interface gigabitEthernet 0/0.10</span>
+<span class="p">R1(config-subif)#</span> <span class="c">encapsulation dot1Q 10</span>
+<span class="p">R1(config-subif)#</span> <span class="c">ip address 192.168.10.1 255.255.255.0</span>
+<span class="p">R1(config-subif)#</span> <span class="c">exit</span>
+
+<span class="p">R1(config)#</span> <span class="c">interface gigabitEthernet 0/0.20</span>
+<span class="p">R1(config-subif)#</span> <span class="c">encapsulation dot1Q 20</span>
+<span class="p">R1(config-subif)#</span> <span class="c">ip address 192.168.20.1 255.255.255.0</span>
+<span class="p">R1(config-subif)#</span> <span class="c">exit</span>
+
+<span class="p">R1(config)#</span> <span class="c">interface gigabitEthernet 0/0.99</span>
+<span class="p">R1(config-subif)#</span> <span class="c">encapsulation dot1Q 99 native</span>
+<span class="p">R1(config-subif)#</span> <span class="c">ip address 192.168.99.1 255.255.255.0</span>
+<span class="n">! la subinterface della native VLAN richiede la keyword "native"</span></pre>
+  </div>
+
+  <h3>Inter-VLAN routing: switch multilayer</h3>
+  <div class="term">
+    <div class="term-head"><span>SVI su switch L3</span><span class="mode m-conf">config</span></div>
+<pre><span class="p">SW3(config)#</span> <span class="c">ip routing</span>
+<span class="n">! senza questo comando lo switch L3 non instrada nulla</span>
+<span class="p">SW3(config)#</span> <span class="c">interface vlan 10</span>
+<span class="p">SW3(config-if)#</span> <span class="c">ip address 192.168.10.1 255.255.255.0</span>
+<span class="p">SW3(config-if)#</span> <span class="c">no shutdown</span>
+<span class="p">SW3(config-if)#</span> <span class="c">exit</span>
+<span class="p">SW3(config)#</span> <span class="c">interface vlan 20</span>
+<span class="p">SW3(config-if)#</span> <span class="c">ip address 192.168.20.1 255.255.255.0</span>
+<span class="p">SW3(config-if)#</span> <span class="c">no shutdown</span>
+
+<span class="n">! porta verso un router: da switchport a porta routed</span>
+<span class="p">SW3(config)#</span> <span class="c">interface gigabitEthernet 0/24</span>
+<span class="p">SW3(config-if)#</span> <span class="c">no switchport</span>
+<span class="p">SW3(config-if)#</span> <span class="c">ip address 10.0.0.2 255.255.255.252</span></pre>
+  </div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="s8">
+  <h2><span class="num">08 — Security</span>Port security</h2>
+
+  <p class="lead">Argomento breve ma con una sim quasi garantita, perché unisce configurazione e diagnosi di uno stato <code>err-disabled</code>.</p>
+
+  <div class="term">
+    <div class="term-head"><span>port security</span><span class="mode m-if">config-if</span></div>
+<pre><span class="p">SW1(config)#</span> <span class="c">interface fastEthernet 0/1</span>
+<span class="p">SW1(config-if)#</span> <span class="c">switchport mode access</span>
+<span class="n">! prerequisito: port-security NON si attiva su una porta in modalità dynamic</span>
+<span class="p">SW1(config-if)#</span> <span class="c">switchport port-security</span>
+<span class="p">SW1(config-if)#</span> <span class="c">switchport port-security maximum 2</span>
+<span class="p">SW1(config-if)#</span> <span class="c">switchport port-security mac-address sticky</span>
+<span class="p">SW1(config-if)#</span> <span class="c">switchport port-security violation restrict</span>
+<span class="p">SW1(config-if)#</span> <span class="c">switchport port-security aging time 60</span></pre>
+  </div>
+
+  <div class="tbl-wrap">
+  <table>
+    <tr><th>Violation mode</th><th>Scarta il traffico</th><th>Genera log/SNMP</th><th>Incrementa contatore</th><th>Spegne la porta</th></tr>
+    <tr><td><code>protect</code></td><td>Sì</td><td>No</td><td>No</td><td>No</td></tr>
+    <tr><td><code>restrict</code></td><td>Sì</td><td>Sì</td><td>Sì</td><td>No</td></tr>
+    <tr><td><code>shutdown</code> <em>(default)</em></td><td>Sì</td><td>Sì</td><td>Sì</td><td><strong>Sì → err-disabled</strong></td></tr>
+  </table>
+  </div>
+
+  <div class="term">
+    <div class="term-head"><span>verifica e recupero da err-disabled</span><span class="mode m-priv">privileged</span></div>
+<pre><span class="p">SW1#</span> <span class="c">show port-security</span>
+<span class="p">SW1#</span> <span class="c">show port-security interface fastEthernet 0/1</span>
+<span class="o">Port Security              : Enabled
+Port Status                : <span class="r">Secure-shutdown</span>
+Violation Mode             : Shutdown
+Maximum MAC Addresses      : 2
+Total MAC Addresses        : 2
+Sticky MAC Addresses       : 2
+Last Source Address:Vlan   : 0090.2114.3A2B:10
+Security Violation Count   : <span class="r">1</span></span>
+
+<span class="p">SW1#</span> <span class="c">show port-security address</span>
+
+<span class="n">! Recupero manuale: shutdown + no shutdown</span>
+<span class="p">SW1(config)#</span> <span class="c">interface fastEthernet 0/1</span>
+<span class="p">SW1(config-if)#</span> <span class="c">shutdown</span>
+<span class="p">SW1(config-if)#</span> <span class="c">no shutdown</span>
+
+<span class="n">! Recupero automatico dopo 300 secondi</span>
+<span class="p">SW1(config)#</span> <span class="c">errdisable recovery cause psecure-violation</span>
+<span class="p">SW1(config)#</span> <span class="c">errdisable recovery interval 300</span></pre>
+  </div>
+
+  <div class="box key">
+    <div class="t">sticky, in una riga</div>
+    <p><code>sticky</code> impara dinamicamente i MAC visti sulla porta e li scrive nella running-config come se fossero statici. Se non fai <code>copy run start</code>, si perdono al riavvio e la porta li reimpara.</p>
+  </div>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="s9" class="pagebreak">
+  <h2><span class="num">09 — Layer 2 avanzato</span>STP ed EtherChannel</h2>
+
+  <p class="lead">Su STP l'esame chiede soprattutto di <em>leggere</em> un output e dire chi è root e quale porta è bloccata. Sull'EtherChannel chiede la coerenza dei parametri fra i due lati.</p>
+
+  <figure>
+    <svg viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Elezione root bridge STP e porta bloccata">
+      <style>
+        .sw{fill:var(--svg-solid)}.swr{fill:var(--svg-solid-2)}
+        .swt{fill:var(--svg-on-solid);font-family:ui-monospace,Consolas,monospace;font-size:12px;font-weight:700}
+        .l{stroke:var(--svg-ink-2);stroke-width:2}
+        .lb{stroke:var(--svg-red);stroke-width:2;stroke-dasharray:6 4}
+        .pt{font-family:ui-monospace,Consolas,monospace;font-size:10px;fill:var(--svg-ink);font-weight:700}
+        .cp{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10px;fill:var(--svg-ink-3)}
+      </style>
+      <rect class="swr" x="310" y="20" width="150" height="46" rx="3"/>
+      <text class="swt" x="325" y="40">SW1 — ROOT</text>
+      <text class="swt" x="325" y="57" style="font-size:10px">prio 4096</text>
+
+      <rect class="sw" x="80" y="180" width="150" height="46" rx="3"/>
+      <text class="swt" x="95" y="200">SW2</text>
+      <text class="swt" x="95" y="217" style="font-size:10px">prio 32769</text>
+
+      <rect class="sw" x="540" y="180" width="150" height="46" rx="3"/>
+      <text class="swt" x="555" y="200">SW3</text>
+      <text class="swt" x="555" y="217" style="font-size:10px">prio 32769</text>
+
+      <line class="l" x1="330" y1="66" x2="200" y2="180"/>
+      <text class="pt" x="332" y="92">DP</text>
+      <text class="pt" x="200" y="168">RP</text>
+
+      <line class="l" x1="440" y1="66" x2="570" y2="180"/>
+      <text class="pt" x="424" y="92">DP</text>
+      <text class="pt" x="556" y="168">RP</text>
+
+      <line class="lb" x1="230" y1="203" x2="540" y2="203"/>
+      <text class="pt" x="244" y="196">DP</text>
+      <text class="pt" x="500" y="196" style="fill:var(--svg-red)">BLK</text>
+      <text class="cp" x="330" y="226">porta bloccata — rompe il loop</text>
+
+      <text class="cp" x="20" y="270">RP = Root Port (costo minore verso la root, una per switch non-root) · DP = Designated Port (una per segmento) · BLK = Blocking</text>
+      <text class="cp" x="20" y="292">Ordine di elezione: priority più bassa → a parità, MAC address più basso.</text>
+    </svg>
+    <figcaption>Il root bridge ha tutte le porte designated. Il blocco avviene sempre sul lato con costo o Bridge ID peggiore.</figcaption>
+  </figure>
+
+  <div class="term">
+    <div class="term-head"><span>STP — configurazione</span><span class="mode m-conf">config</span></div>
+<pre><span class="n">! Forzare il root bridge — due modi equivalenti</span>
+<span class="p">SW1(config)#</span> <span class="c">spanning-tree vlan 10 root primary</span>
+<span class="p">SW1(config)#</span> <span class="c">spanning-tree vlan 10 priority 4096</span>
+<span class="n">! la priority deve essere multiplo di 4096 (0, 4096, 8192, ...)</span>
+
+<span class="p">SW2(config)#</span> <span class="c">spanning-tree vlan 10 root secondary</span>
+
+<span class="n">! Modalità</span>
+<span class="p">SW1(config)#</span> <span class="c">spanning-tree mode rapid-pvst</span>
+<span class="n">! rapid-pvst = 802.1w per VLAN, convergenza in secondi invece di ~50s</span>
+
+<span class="n">! Porte verso host</span>
+<span class="p">SW1(config)#</span> <span class="c">interface range fastEthernet 0/1 - 16</span>
+<span class="p">SW1(config-if-range)#</span> <span class="c">spanning-tree portfast</span>
+<span class="p">SW1(config-if-range)#</span> <span class="c">spanning-tree bpduguard enable</span>
+<span class="n">! portfast salta listening/learning; bpduguard spegne la porta se arriva una BPDU</span>
+
+<span class="n">! Attivazione globale sulle sole porte access</span>
+<span class="p">SW1(config)#</span> <span class="c">spanning-tree portfast default</span>
+<span class="p">SW1(config)#</span> <span class="c">spanning-tree portfast bpduguard default</span></pre>
+  </div>
+
+  <div class="term">
+    <div class="term-head"><span>STP — lettura dell'output</span><span class="mode m-priv">privileged</span></div>
+<pre><span class="p">SW2#</span> <span class="c">show spanning-tree vlan 10</span>
+<span class="o">VLAN0010
+  Spanning tree enabled protocol rstp
+  <span class="k">Root ID    Priority    4106
+             Address     000a.f425.1101
+             Cost        4
+             Port        25 (GigabitEthernet0/1)</span>
+
+  <span class="k">Bridge ID  Priority    32778  (priority 32768 sys-id-ext 10)
+             Address     000b.be2c.5580</span>
+
+Interface     Role Sts Cost   Prio.Nbr Type
+------------- ---- --- ------ -------- ----
+Gi0/1         <span class="g">Root FWD</span> 4      128.25   P2p
+Gi0/2         <span class="r">Altn BLK</span> 4      128.26   P2p
+Fa0/1         Desg FWD 19     128.1    P2p Edge</span></pre>
+  </div>
+
+  <div class="box key">
+    <div class="t">Come si legge in 10 secondi</div>
+    <ul>
+      <li>Se <strong>Root ID</strong> e <strong>Bridge ID</strong> hanno lo stesso indirizzo → questo switch <em>è</em> la root.</li>
+      <li><code>Priority 32778</code> = 32768 + 10: il numero VLAN è sempre sommato (sys-id-ext). Quindi la priority reale configurata è 32768.</li>
+      <li><code>Root FWD</code> = porta verso la root. <code>Altn BLK</code> = porta bloccata. <code>Desg FWD</code> = designata.</li>
+    </ul>
+  </div>
+
+  <h3>EtherChannel</h3>
+  <div class="tbl-wrap">
+  <table>
+    <tr><th>Protocollo</th><th>Modi</th><th>Combinazioni che formano il canale</th></tr>
+    <tr><td><strong>LACP</strong> (802.3ad, standard)</td><td><code>active</code> / <code>passive</code></td><td>active-active, active-passive. <em>passive-passive NO.</em></td></tr>
+    <tr><td><strong>PAgP</strong> (Cisco)</td><td><code>desirable</code> / <code>auto</code></td><td>desirable-desirable, desirable-auto. <em>auto-auto NO.</em></td></tr>
+    <tr><td><strong>Statico</strong></td><td><code>on</code></td><td>Solo on-on. Nessuna negoziazione.</td></tr>
+  </table>
+  </div>
+
+  <div class="term">
+    <div class="term-head"><span>EtherChannel LACP</span><span class="mode m-conf">config</span></div>
+<pre><span class="n">! Stessa identica config sui DUE switch</span>
+<span class="p">SW1(config)#</span> <span class="c">interface range gigabitEthernet 0/1 - 2</span>
+<span class="p">SW1(config-if-range)#</span> <span class="c">shutdown</span>
+<span class="p">SW1(config-if-range)#</span> <span class="c">channel-group 1 mode active</span>
+<span class="p">SW1(config-if-range)#</span> <span class="c">no shutdown</span>
+<span class="p">SW1(config-if-range)#</span> <span class="c">exit</span>
+
+<span class="p">SW1(config)#</span> <span class="c">interface port-channel 1</span>
+<span class="p">SW1(config-if)#</span> <span class="c">switchport mode trunk</span>
+<span class="p">SW1(config-if)#</span> <span class="c">switchport trunk allowed vlan 10,20,99</span>
+<span class="n">! configura il port-channel, non le fisiche: i parametri si propagano</span>
+
+<span class="p">SW1#</span> <span class="c">show etherchannel summary</span>
+<span class="o">Flags:  D - down        P - in port-channel
+        I - stand-alone s - suspended
+        U - in use      f - failed to allocate aggregator
+
+Group  Port-channel  Protocol    Ports
+------+-------------+-----------+----------------------------
+1      Po1(<span class="g">SU</span>)         LACP        Gi0/1(<span class="g">P</span>)  Gi0/2(<span class="g">P</span>)</span>
+<span class="n">! SU = in uso e L2. (P) = porta attiva nel bundle. (I) o (s) = problema.</span></pre>
+  </div>
+
+  <div class="box trap">
+    <div class="t">Perché un EtherChannel non si forma</div>
+    <p>Tutte le porte membro devono avere <strong>identici</strong>: speed, duplex, modalità (access/trunk), VLAN access o allowed list, native VLAN. Un solo parametro diverso e la porta resta <code>(I)</code> stand-alone. Diagnosi: <code>show etherchannel summary</code> poi <code>show interfaces gi0/1 switchport</code> su entrambi i lati.</p>
+  </div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="s10" class="pagebreak">
+  <h2><span class="num">10 — Dominio più pesante (25%)</span>Routing statico e OSPF</h2>
+
+  <p class="lead">Qui si vince o si perde l'esame. Priorità: prima saper leggere la routing table, poi il routing statico, poi OSPF.</p>
+
+  <h3>Leggere la routing table</h3>
+  <div class="term">
+    <div class="term-head"><span>show ip route</span><span class="mode m-priv">privileged</span></div>
+<pre><span class="p">R1#</span> <span class="c">show ip route</span>
+<span class="o">Codes: C - connected, S - static, O - OSPF, D - EIGRP, * - candidate default
+
+Gateway of last resort is 10.0.0.2 to network 0.0.0.0
+
+<span class="k">S*</span>   0.0.0.0/0 [1/0] via 10.0.0.2
+     10.0.0.0/8 is variably subnetted, 2 subnets, 2 masks
+<span class="k">C</span>       10.0.0.0/30 is directly connected, GigabitEthernet0/1
+<span class="k">L</span>       10.0.0.1/32 is directly connected, GigabitEthernet0/1
+     192.168.10.0/24 is variably subnetted, 2 subnets, 2 masks
+<span class="k">C</span>       192.168.10.0/24 is directly connected, GigabitEthernet0/0
+<span class="k">L</span>       192.168.10.1/32 is directly connected, GigabitEthernet0/0
+<span class="k">O</span>       192.168.20.0/24 <span class="k">[110/2]</span> via 10.0.0.2, 00:04:12, GigabitEthernet0/1</span></pre>
+  </div>
+
+  <div class="tbl-wrap">
+  <table>
+    <tr><th>Elemento</th><th>Significato</th></tr>
+    <tr><td><code>C</code></td><td>Connected — rete di un'interfaccia up/up</td></tr>
+    <tr><td><code>L</code></td><td>Local — l'IP esatto dell'interfaccia, sempre /32</td></tr>
+    <tr><td><code>S</code></td><td>Static. <code>S*</code> = default route candidata</td></tr>
+    <tr><td><code>O</code></td><td>OSPF intra-area. <code>O IA</code> inter-area, <code>O E2</code> external</td></tr>
+    <tr><td><code>[110/2]</code></td><td>[Administrative Distance / Metrica]</td></tr>
+  </table>
+  </div>
+
+  <div class="box key">
+    <div class="t">Regola di selezione — l'ordine conta</div>
+    <ol style="margin:0">
+      <li><strong>Prefisso più lungo</strong> (longest match): /30 batte /24 batte /0. Sempre e comunque per primo.</li>
+      <li>A parità di prefisso: <strong>AD più bassa</strong> (Connected 0, Static 1, eBGP 20, EIGRP 90, OSPF 110, RIP 120).</li>
+      <li>A parità di AD (stesso protocollo): <strong>metrica più bassa</strong>.</li>
+    </ol>
+  </div>
+
+  <h3>Routing statico</h3>
+  <div class="term">
+    <div class="term-head"><span>static routing IPv4 e IPv6</span><span class="mode m-conf">config</span></div>
+<pre><span class="n">! Next-hop (consigliata su link multiaccess/Ethernet)</span>
+<span class="p">R1(config)#</span> <span class="c">ip route 192.168.20.0 255.255.255.0 10.0.0.2</span>
+
+<span class="n">! Exit-interface (usare solo su link punto-punto, es. seriali)</span>
+<span class="p">R1(config)#</span> <span class="c">ip route 192.168.20.0 255.255.255.0 serial0/0/0</span>
+
+<span class="n">! Fully specified — la forma più robusta</span>
+<span class="p">R1(config)#</span> <span class="c">ip route 192.168.20.0 255.255.255.0 gigabitEthernet0/1 10.0.0.2</span>
+
+<span class="n">! Default route</span>
+<span class="p">R1(config)#</span> <span class="c">ip route 0.0.0.0 0.0.0.0 10.0.0.2</span>
+
+<span class="n">! Floating static: AD 5 &gt; AD 1, entra in tabella solo se la primaria cade</span>
+<span class="p">R1(config)#</span> <span class="c">ip route 192.168.20.0 255.255.255.0 10.0.1.2 5</span>
+
+<span class="n">! Host route</span>
+<span class="p">R1(config)#</span> <span class="c">ip route 192.168.20.55 255.255.255.255 10.0.0.2</span>
+
+<span class="n">! IPv6 — richiede prima l'abilitazione globale dell'instradamento</span>
+<span class="p">R1(config)#</span> <span class="c">ipv6 unicast-routing</span>
+<span class="p">R1(config)#</span> <span class="c">ipv6 route 2001:DB8:2::/64 2001:DB8:12::2</span>
+<span class="p">R1(config)#</span> <span class="c">ipv6 route ::/0 gigabitEthernet0/1 FE80::2</span></pre>
+  </div>
+
+  <div class="box trap">
+    <div class="t">Errore ricorrente</div>
+    <p>Configurare una static verso una rete raggiungibile solo se il <em>next-hop</em> è a sua volta raggiungibile. Se <code>show ip route</code> non mostra la statica che hai appena scritto, il motivo quasi sempre è che il next-hop non è in tabella oppure l'interfaccia di uscita è down.</p>
+  </div>
+
+  <h3>OSPFv2 single-area</h3>
+  <div class="term">
+    <div class="term-head"><span>OSPF — due metodi di attivazione</span><span class="mode m-conf">config</span></div>
+<pre><span class="n">! METODO 1 — network + wildcard mask (il più chiesto in esame)</span>
+<span class="p">R1(config)#</span> <span class="c">router ospf 1</span>
+<span class="p">R1(config-router)#</span> <span class="c">router-id 1.1.1.1</span>
+<span class="p">R1(config-router)#</span> <span class="c">network 192.168.10.0 0.0.0.255 area 0</span>
+<span class="p">R1(config-router)#</span> <span class="c">network 10.0.0.0 0.0.0.3 area 0</span>
+<span class="p">R1(config-router)#</span> <span class="c">passive-interface gigabitEthernet 0/0</span>
+<span class="n">! passive: annuncia la rete ma non manda hello dove non ci sono router</span>
+<span class="p">R1(config-router)#</span> <span class="c">default-information originate</span>
+<span class="n">! propaga la default route agli altri router OSPF</span>
+
+<span class="n">! METODO 2 — attivazione per interfaccia</span>
+<span class="p">R1(config)#</span> <span class="c">interface gigabitEthernet 0/1</span>
+<span class="p">R1(config-if)#</span> <span class="c">ip ospf 1 area 0</span>
+<span class="p">R1(config-if)#</span> <span class="c">ip ospf priority 0</span>
+<span class="p">R1(config-if)#</span> <span class="c">ip ospf cost 10</span>
+<span class="p">R1(config-if)#</span> <span class="c">ip ospf hello-interval 10</span>
+<span class="p">R1(config-if)#</span> <span class="c">ip ospf dead-interval 40</span></pre>
+  </div>
+
+  <div class="box key">
+    <div class="t">Wildcard mask in 5 secondi</div>
+    <p>Wildcard = 255.255.255.255 meno la subnet mask.<br>
+    /24 → 255.255.255.0 → wildcard <code>0.0.0.255</code><br>
+    /30 → 255.255.255.252 → wildcard <code>0.0.0.3</code><br>
+    /26 → 255.255.255.192 → wildcard <code>0.0.0.63</code><br>
+    Wildcard <code>0.0.0.0</code> = una singola interfaccia esatta.</p>
+  </div>
+
+  <h4>Router-ID: ordine di scelta</h4>
+  <ol>
+    <li>Comando <code>router-id</code> esplicito</li>
+    <li>IP più alto fra le interfacce <strong>loopback</strong> attive</li>
+    <li>IP più alto fra le interfacce fisiche attive</li>
+  </ol>
+  <p>Se cambi il router-id a processo già avviato serve <code>clear ip ospf process</code> per applicarlo.</p>
+
+  <div class="term">
+    <div class="term-head"><span>verifica OSPF — sequenza diagnostica</span><span class="mode m-priv">privileged</span></div>
+<pre><span class="p">R1#</span> <span class="c">show ip ospf neighbor</span>
+<span class="o">Neighbor ID   Pri  State     Dead Time  Address    Interface
+2.2.2.2         1  <span class="g">FULL/DR</span>       00:00:33  10.0.0.2   GigabitEthernet0/1</span>
+<span class="n">! FULL = adiacenza completa. 2WAY su rete broadcast fra DROTHER è normale.</span>
+<span class="n">! Bloccato su INIT o EXSTART = problema, vedi tabella sotto.</span>
+
+<span class="p">R1#</span> <span class="c">show ip protocols</span>
+<span class="p">R1#</span> <span class="c">show ip ospf interface brief</span>
+<span class="o">Interface  PID  Area  IP Address/Mask   Cost  State  Nbrs F/C
+Gi0/1      1    0     10.0.0.1/30        1    <span class="g">DR</span>     1/1
+Gi0/0      1    0     192.168.10.1/24    1    DR     0/0</span>
+
+<span class="p">R1#</span> <span class="c">show ip route ospf</span>
+<span class="p">R1#</span> <span class="c">show ip ospf database</span>
+<span class="p">R1#</span> <span class="c">clear ip ospf process</span>   <span class="n">! chiede conferma, riavvia le adiacenze</span></pre>
+  </div>
+
+  <div class="tbl-wrap">
+  <table>
+    <tr><th>Sintomo</th><th>Causa</th><th>Verifica</th></tr>
+    <tr><td>Nessun vicino</td><td>Interfaccia non inclusa in <code>network</code>, o è <code>passive</code></td><td><code>show ip ospf interface brief</code></td></tr>
+    <tr><td>Nessun vicino</td><td>Subnet diverse ai due capi del link</td><td><code>show ip interface brief</code> su entrambi</td></tr>
+    <tr><td>Bloccato in INIT</td><td>Hello ricevuti ma non riconosciuti: hello/dead interval diversi</td><td><code>show ip ospf interface gi0/1</code></td></tr>
+    <tr><td>Bloccato in EXSTART/EXCHANGE</td><td>MTU mismatch</td><td><code>show interfaces gi0/1</code> riga MTU</td></tr>
+    <tr><td>Adiacenza instabile</td><td>Router-ID duplicati</td><td><code>show ip ospf</code></td></tr>
+    <tr><td>Vicini in 2WAY su Ethernet</td><td>Entrambi DROTHER: comportamento normale, non un guasto</td><td><code>show ip ospf neighbor</code></td></tr>
+    <tr><td>Rete non annunciata</td><td>Area diversa fra i due router</td><td><code>show ip protocols</code></td></tr>
+  </table>
+  </div>
+
+  <div class="box warn">
+    <div class="t">Costo OSPF</div>
+    <p>Costo = reference bandwidth (default 100 Mbps) / banda dell'interfaccia. Con link a 1 Gbps e oltre il costo diventa 1 per tutti e OSPF non distingue più i percorsi. Rimedio: <code>auto-cost reference-bandwidth 10000</code> su <strong>tutti</strong> i router del dominio, altrimenti i calcoli divergono.</p>
+  </div>
+</section>
+
+<!-- ============ 11 ============ -->
+<section id="s11" class="pagebreak">
+  <h2><span class="num">11 — IP Services</span>DHCP, NAT, NTP</h2>
+
+  <h3>DHCP server su router</h3>
+  <div class="term">
+    <div class="term-head"><span>DHCP pool</span><span class="mode m-conf">config</span></div>
+<pre><span class="p">R1(config)#</span> <span class="c">ip dhcp excluded-address 192.168.10.1 192.168.10.20</span>
+<span class="n">! ESCLUDI PRIMA di creare il pool: gateway, server, stampanti</span>
+<span class="p">R1(config)#</span> <span class="c">ip dhcp pool LAN-UFFICI</span>
+<span class="p">R1(dhcp-config)#</span> <span class="c">network 192.168.10.0 255.255.255.0</span>
+<span class="p">R1(dhcp-config)#</span> <span class="c">default-router 192.168.10.1</span>
+<span class="p">R1(dhcp-config)#</span> <span class="c">dns-server 8.8.8.8 1.1.1.1</span>
+<span class="p">R1(dhcp-config)#</span> <span class="c">domain-name lab.local</span>
+<span class="p">R1(dhcp-config)#</span> <span class="c">lease 7</span>
+
+<span class="n">! Relay: il server DHCP è in un'altra subnet</span>
+<span class="p">R1(config)#</span> <span class="c">interface gigabitEthernet 0/0.20</span>
+<span class="p">R1(config-if)#</span> <span class="c">ip helper-address 192.168.50.5</span>
+
+<span class="n">! Il router stesso come client DHCP (tipico verso l'ISP)</span>
+<span class="p">R1(config)#</span> <span class="c">interface gigabitEthernet 0/1</span>
+<span class="p">R1(config-if)#</span> <span class="c">ip address dhcp</span>
+
+<span class="p">R1#</span> <span class="c">show ip dhcp binding</span>
+<span class="p">R1#</span> <span class="c">show ip dhcp pool</span>
+<span class="p">R1#</span> <span class="c">show ip dhcp conflict</span></pre>
+  </div>
+
+  <div class="box key">
+    <div class="t">DORA</div>
+    <p>Discover (broadcast client) → Offer (server) → Request (broadcast client) → Ack (server). Discover e Request sono broadcast: per questo serve <code>ip helper-address</code> quando il server è oltre un router.</p>
+  </div>
+
+  <h3>NAT</h3>
+  <figure>
+    <svg viewBox="0 0 760 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schema NAT inside e outside">
+      <style>
+        .nb{fill:var(--svg-fill);stroke:var(--svg-ink-2);stroke-width:1.3}
+        .nr{fill:var(--svg-solid)}
+        .nt{font-family:ui-monospace,Consolas,monospace;font-size:11px;fill:var(--svg-ink)}
+        .ntw{font-family:ui-monospace,Consolas,monospace;font-size:12px;fill:var(--svg-on-solid);font-weight:700}
+        .nl{stroke:var(--svg-ink-2);stroke-width:1.5;fill:none;marker-end:url(#na)}
+        .nc{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10px;fill:var(--svg-accent);font-weight:700}
+      </style>
+      <defs><marker id="na" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" style="fill:var(--svg-ink-2)"/></marker></defs>
+
+      <rect class="nb" x="20" y="60" width="150" height="50" rx="3"/>
+      <text class="nt" x="34" y="82">PC interno</text>
+      <text class="nt" x="34" y="99">192.168.1.10</text>
+      <text class="nc" x="34" y="128">inside local</text>
+
+      <rect class="nr" x="290" y="55" width="170" height="60" rx="3"/>
+      <text class="ntw" x="330" y="80">ROUTER NAT</text>
+      <text class="ntw" x="304" y="100" style="font-size:9px">gi0/0 inside · gi0/1 outside</text>
+
+      <rect class="nb" x="590" y="60" width="150" height="50" rx="3"/>
+      <text class="nt" x="604" y="82">Server web</text>
+      <text class="nt" x="604" y="99">8.8.8.8</text>
+      <text class="nc" x="604" y="128">outside global</text>
+
+      <path class="nl" d="M172,85 L288,85"/>
+      <path class="nl" d="M462,85 L588,85"/>
+      <text class="nc" x="196" y="76">src 192.168.1.10</text>
+      <text class="nc" x="480" y="76">src 200.1.1.5</text>
+      <text class="nc" x="480" y="150">inside global</text>
+      <text class="nt" x="20" y="180" style="font-size:10px">PAT (overload): molti inside local → un solo inside global, differenziati dalla porta sorgente.</text>
+    </svg>
+    <figcaption>inside/outside indicano la posizione dell'host; local/global indicano da quale lato lo si guarda.</figcaption>
+  </figure>
+
+  <div class="term">
+    <div class="term-head"><span>NAT statico, dinamico, PAT</span><span class="mode m-conf">config</span></div>
+<pre><span class="n">! --- Marcatura interfacce: SEMPRE per prima cosa ---</span>
+<span class="p">R1(config)#</span> <span class="c">interface gigabitEthernet 0/0</span>
+<span class="p">R1(config-if)#</span> <span class="c">ip nat inside</span>
+<span class="p">R1(config-if)#</span> <span class="c">exit</span>
+<span class="p">R1(config)#</span> <span class="c">interface gigabitEthernet 0/1</span>
+<span class="p">R1(config-if)#</span> <span class="c">ip nat outside</span>
+<span class="p">R1(config-if)#</span> <span class="c">exit</span>
+
+<span class="n">! --- Static NAT: 1:1, per server pubblicati ---</span>
+<span class="p">R1(config)#</span> <span class="c">ip nat inside source static 192.168.1.10 200.1.1.10</span>
+<span class="n">! Static PAT (port forwarding)</span>
+<span class="p">R1(config)#</span> <span class="c">ip nat inside source static tcp 192.168.1.10 80 200.1.1.5 80</span>
+
+<span class="n">! --- Dynamic NAT: pool di indirizzi ---</span>
+<span class="p">R1(config)#</span> <span class="c">access-list 1 permit 192.168.1.0 0.0.0.255</span>
+<span class="p">R1(config)#</span> <span class="c">ip nat pool PUBBLICI 200.1.1.10 200.1.1.20 netmask 255.255.255.0</span>
+<span class="p">R1(config)#</span> <span class="c">ip nat inside source list 1 pool PUBBLICI</span>
+
+<span class="n">! --- PAT su interfaccia: il caso reale più comune ---</span>
+<span class="p">R1(config)#</span> <span class="c">access-list 1 permit 192.168.0.0 0.0.255.255</span>
+<span class="p">R1(config)#</span> <span class="c">ip nat inside source list 1 interface gigabitEthernet 0/1 overload</span>
+
+<span class="p">R1#</span> <span class="c">show ip nat translations</span>
+<span class="o">Pro  Inside global      Inside local       Outside local   Outside global
+tcp  200.1.1.5:1034     192.168.1.10:1034  8.8.8.8:80      8.8.8.8:80</span>
+<span class="p">R1#</span> <span class="c">show ip nat statistics</span>
+<span class="p">R1#</span> <span class="c">clear ip nat translation *</span></pre>
+  </div>
+
+  <div class="box trap">
+    <div class="t">NAT che non traduce: i tre controlli</div>
+    <ol style="margin:0">
+      <li><code>ip nat inside</code> e <code>ip nat outside</code> sono su interfacce diverse e corrette?</li>
+      <li>L'ACL referenziata copre davvero la sorgente? (una ACL NAT che nega blocca la traduzione, non il traffico)</li>
+      <li>Il router ha una rotta verso la destinazione? NAT traduce, non instrada.</li>
+    </ol>
+  </div>
+
+  <h3>NTP</h3>
+  <div class="term">
+    <div class="term-head"><span>NTP client e server</span><span class="mode m-conf">config</span></div>
+<pre><span class="p">R1(config)#</span> <span class="c">clock timezone CET 1</span>
+<span class="p">R1(config)#</span> <span class="c">clock summer-time CEST recurring</span>
+<span class="p">R1(config)#</span> <span class="c">ntp server 216.239.35.0</span>
+<span class="p">R1(config)#</span> <span class="c">ntp master 3</span>        <span class="n">! rende il router sorgente di tempo, stratum 3</span>
+
+<span class="p">R1#</span> <span class="c">show ntp status</span>
+<span class="o">Clock is <span class="g">synchronized</span>, stratum 4, reference is 216.239.35.0</span>
+<span class="p">R1#</span> <span class="c">show ntp associations</span>
+<span class="p">R1#</span> <span class="c">show clock</span></pre>
+  </div>
+</section>
+
+<!-- ============ 12 ============ -->
+<section id="s12" class="pagebreak">
+  <h2><span class="num">12 — Security</span>Access Control List</h2>
+
+  <p class="lead">Le ACL sono la sim dove si sbaglia di più, per due motivi: l'ordine delle righe e il posizionamento sull'interfaccia.</p>
+
+  <div class="tbl-wrap">
+  <table>
+    <tr><th>Tipo</th><th>Numeri</th><th>Filtra su</th><th>Posizione consigliata</th></tr>
+    <tr><td>Standard</td><td>1-99, 1300-1999</td><td>Solo IP sorgente</td><td>Vicino alla <strong>destinazione</strong></td></tr>
+    <tr><td>Extended</td><td>100-199, 2000-2699</td><td>Sorgente, destinazione, protocollo, porta</td><td>Vicino alla <strong>sorgente</strong></td></tr>
+    <tr><td>Named</td><td>—</td><td>Standard o extended, con nome</td><td>Come sopra. Consigliate: permettono di numerare e cancellare singole righe.</td></tr>
+  </table>
+  </div>
+
+  <div class="box key">
+    <div class="t">Perché quel posizionamento</div>
+    <p>La standard filtra solo per sorgente: se la metti vicino alla sorgente blocchi quell'host verso <em>ogni</em> destinazione, anche quelle lecite. La extended sa già sorgente e destinazione, quindi conviene scartare il traffico subito, prima che consumi banda.</p>
+  </div>
+
+  <div class="term">
+    <div class="term-head"><span>ACL standard e named</span><span class="mode m-conf">config</span></div>
+<pre><span class="n">! Numerata</span>
+<span class="p">R1(config)#</span> <span class="c">access-list 10 permit 192.168.10.0 0.0.0.255</span>
+<span class="p">R1(config)#</span> <span class="c">access-list 10 deny   192.168.20.0 0.0.0.255</span>
+<span class="p">R1(config)#</span> <span class="c">access-list 10 permit any</span>
+
+<span class="n">! Named — preferibile</span>
+<span class="p">R1(config)#</span> <span class="c">ip access-list standard SOLO-ADMIN</span>
+<span class="p">R1(config-std-nacl)#</span> <span class="c">10 permit host 192.168.99.50</span>
+<span class="p">R1(config-std-nacl)#</span> <span class="c">20 permit 192.168.99.0 0.0.0.255</span>
+<span class="p">R1(config-std-nacl)#</span> <span class="c">30 deny any log</span>
+<span class="p">R1(config-std-nacl)#</span> <span class="c">exit</span>
+
+<span class="n">! Applicazione su interfaccia</span>
+<span class="p">R1(config)#</span> <span class="c">interface gigabitEthernet 0/0</span>
+<span class="p">R1(config-if)#</span> <span class="c">ip access-group SOLO-ADMIN out</span>
+
+<span class="n">! Applicazione sulle linee VTY — usa access-class, non access-group</span>
+<span class="p">R1(config)#</span> <span class="c">line vty 0 15</span>
+<span class="p">R1(config-line)#</span> <span class="c">access-class SOLO-ADMIN in</span></pre>
+  </div>
+
+  <div class="term">
+    <div class="term-head"><span>ACL extended</span><span class="mode m-conf">config</span></div>
+<pre><span class="p">R1(config)#</span> <span class="c">ip access-list extended WEB-E-DNS</span>
+<span class="p">R1(config-ext-nacl)#</span> <span class="c">permit tcp 192.168.10.0 0.0.0.255 any eq 443</span>
+<span class="p">R1(config-ext-nacl)#</span> <span class="c">permit tcp 192.168.10.0 0.0.0.255 any eq www</span>
+<span class="p">R1(config-ext-nacl)#</span> <span class="c">permit udp 192.168.10.0 0.0.0.255 host 8.8.8.8 eq domain</span>
+<span class="p">R1(config-ext-nacl)#</span> <span class="c">permit icmp any any echo-reply</span>
+<span class="p">R1(config-ext-nacl)#</span> <span class="c">deny   ip 192.168.10.0 0.0.0.255 192.168.20.0 0.0.0.255</span>
+<span class="p">R1(config-ext-nacl)#</span> <span class="c">permit ip any any</span>
+<span class="p">R1(config-ext-nacl)#</span> <span class="c">exit</span>
+<span class="p">R1(config)#</span> <span class="c">interface gigabitEthernet 0/0</span>
+<span class="p">R1(config-if)#</span> <span class="c">ip access-group WEB-E-DNS in</span>
+
+<span class="n">! Rimuovere una singola riga (solo nelle named)</span>
+<span class="p">R1(config)#</span> <span class="c">ip access-list extended WEB-E-DNS</span>
+<span class="p">R1(config-ext-nacl)#</span> <span class="c">no 30</span>
+
+<span class="p">R1#</span> <span class="c">show access-lists</span>
+<span class="o">Extended IP access list WEB-E-DNS
+    10 permit tcp 192.168.10.0 0.0.0.255 any eq 443 <span class="k">(1245 matches)</span>
+    20 permit tcp 192.168.10.0 0.0.0.255 any eq www (89 matches)
+    30 deny ip 192.168.10.0 0.0.0.255 192.168.20.0 0.0.0.255 <span class="r">(12 matches)</span></span>
+<span class="n">! I contatori (matches) dicono quale riga sta agendo davvero: sono la diagnosi.</span>
+<span class="p">R1#</span> <span class="c">show ip interface gi0/0 | include access list</span>
+<span class="p">R1#</span> <span class="c">clear access-list counters</span></pre>
+  </div>
+
+  <div class="box trap">
+    <div class="t">Le tre regole che decidono l'esito</div>
+    <ol style="margin:0">
+      <li><strong>Valutazione top-down, si ferma al primo match.</strong> Una <code>permit any</code> messa in cima annulla tutto il resto.</li>
+      <li><strong>Deny implicito finale.</strong> Ogni ACL termina con un <code>deny any</code> invisibile: se permetti solo HTTP, hai bloccato DNS, ICMP e tutto il resto.</li>
+      <li><strong>Una ACL per interfaccia, per direzione, per protocollo.</strong> Massimo due IPv4 per interfaccia (una in, una out).</li>
+    </ol>
+  </div>
+
+  <div class="box warn">
+    <div class="t">Il "any" e la wildcard</div>
+    <p><code>host 192.168.1.5</code> equivale a <code>192.168.1.5 0.0.0.0</code>. <code>any</code> equivale a <code>0.0.0.0 255.255.255.255</code>. Nelle ACL si usano wildcard mask, mai subnet mask: scrivere <code>255.255.255.0</code> al posto di <code>0.0.0.255</code> è l'errore più frequente in assoluto.</p>
+  </div>
+</section>
+
+<!-- ============ 13 ============ -->
+<section id="s13" class="pagebreak">
+  <h2><span class="num">13 — Metodo</span>Troubleshooting a strati</h2>
+
+  <p class="lead">In una sim di troubleshooting non devi indovinare: devi eseguire una sequenza fissa. Chi improvvisa perde 6-7 minuti; chi segue lo schema chiude in 3.</p>
+
+  <figure>
+    <svg viewBox="0 0 760 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sequenza di troubleshooting per livelli">
+      <style>
+        .lay{fill:var(--svg-fill);stroke:var(--svg-stroke);stroke-width:1.4}
+        .layn{font-family:ui-monospace,Consolas,monospace;font-size:11px;fill:var(--svg-accent);font-weight:700}
+        .layt{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;fill:var(--svg-ink);font-weight:700}
+        .layc{font-family:ui-monospace,Consolas,monospace;font-size:10px;fill:var(--svg-ink-2)}
+        .arw{stroke:var(--svg-stroke);stroke-width:1.6;fill:none;marker-end:url(#c)}
+      </style>
+      <defs><marker id="c" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" style="fill:var(--svg-stroke)"/></marker></defs>
+
+      <rect class="lay" x="30" y="14" width="700" height="56" rx="3"/>
+      <text class="layn" x="46" y="34">L1 — FISICO</text>
+      <text class="layt" x="150" y="34">Il link è su?</text>
+      <text class="layc" x="150" y="52">show ip interface brief · show interfaces status · cerca "administratively down"</text>
+
+      <path class="arw" d="M380,70 L380,86"/>
+      <rect class="lay" x="30" y="88" width="700" height="56" rx="3"/>
+      <text class="layn" x="46" y="108">L2 — DATA LINK</text>
+      <text class="layt" x="150" y="108">VLAN e trunk coerenti?</text>
+      <text class="layc" x="150" y="126">show vlan brief · show interfaces trunk · show mac address-table · show spanning-tree</text>
+
+      <path class="arw" d="M380,144 L380,160"/>
+      <rect class="lay" x="30" y="162" width="700" height="56" rx="3"/>
+      <text class="layn" x="46" y="182">L3 — RETE</text>
+      <text class="layt" x="150" y="182">IP corretti e rotta esistente?</text>
+      <text class="layc" x="150" y="200">show ip interface brief · show ip route · ping · traceroute · show ip ospf neighbor</text>
+
+      <path class="arw" d="M380,218 L380,234"/>
+      <rect class="lay" x="30" y="236" width="700" height="56" rx="3"/>
+      <text class="layn" x="46" y="256">L4-7 — FILTRI</text>
+      <text class="layt" x="150" y="256">Qualcosa blocca o traduce?</text>
+      <text class="layc" x="150" y="274">show access-lists · show ip nat translations · show ip interface gi0/0</text>
+
+      <rect x="30" y="308" width="700" height="52" rx="3" style="fill:var(--svg-tint-c);stroke:var(--svg-accent)" stroke-width="1.4"/>
+      <text class="layt" x="46" y="328">Regola: non salire di livello finché quello sotto non è confermato verde.</text>
+      <text class="layc" x="46" y="346">Un ping che fallisce non dice a che livello è il guasto. Un "show" per livello sì.</text>
+    </svg>
+    <figcaption>Sequenza bottom-up: è la più veloce quando non hai indizi sul guasto.</figcaption>
+  </figure>
+
+  <h3>Strumenti di test</h3>
+  <div class="term">
+    <div class="term-head"><span>ping, traceroute, ping esteso</span><span class="mode m-priv">privileged</span></div>
+<pre><span class="p">R1#</span> <span class="c">ping 192.168.20.10</span>
+<span class="o">!!!!!  = successo (5/5)
+.....  = timeout: nessuna risposta
+U      = destination unreachable (un router non ha rotta)
+&amp;      = TTL scaduto: probabile loop di routing
+M      = frammentazione necessaria ma vietata (problema MTU)</span>
+
+<span class="n">! Ping esteso: fondamentale per simulare il traffico di una LAN</span>
+<span class="p">R1#</span> <span class="c">ping</span>
+<span class="o">Protocol [ip]:
+Target IP address: <span class="k">192.168.20.10</span>
+Repeat count [5]: <span class="k">100</span>
+Datagram size [100]: <span class="k">1500</span>
+Timeout in seconds [2]:
+Extended commands [n]: <span class="k">y</span>
+Source address or interface: <span class="k">192.168.10.1</span>
+</span>
+<span class="n">! La source è la chiave: verifica il ritorno dalla subnet giusta, non dall'IP del link</span>
+
+<span class="n">! Forma compatta</span>
+<span class="p">R1#</span> <span class="c">ping 192.168.20.10 source gigabitEthernet 0/0 repeat 100</span>
+
+<span class="p">R1#</span> <span class="c">traceroute 192.168.20.10</span>
+<span class="p">R1#</span> <span class="c">show cdp neighbors detail</span>
+<span class="p">R1#</span> <span class="c">show lldp neighbors</span></pre>
+  </div>
+
+  <div class="box key">
+    <div class="t">L'errore diagnostico più comune</div>
+    <p>Il ping dal router funziona ma dal PC no. Motivo: il router usa come sorgente l'IP dell'interfaccia di uscita, che spesso ha una rotta di ritorno, mentre la subnet della LAN no. <strong>Testa sempre con <code>source</code>.</strong> È esattamente il caso che le sim d'esame costruiscono apposta.</p>
+  </div>
+
+  <h3>Debug: usarlo senza farsi male</h3>
+  <div class="term">
+    <div class="term-head"><span>debug</span><span class="mode m-priv">privileged</span></div>
+<pre><span class="p">R1#</span> <span class="c">debug ip ospf adj</span>
+<span class="p">R1#</span> <span class="c">debug ip nat</span>
+<span class="p">R1#</span> <span class="c">debug ip packet 101</span>       <span class="n">! SEMPRE filtrato con una ACL</span>
+
+<span class="p">R1#</span> <span class="c">undebug all</span>              <span class="n">! oppure "u all" — impararlo a memoria</span>
+<span class="p">R1#</span> <span class="c">show debugging</span>
+
+<span class="n">! Per vedere i debug in sessione SSH/Telnet (di default vanno solo in console)</span>
+<span class="p">R1#</span> <span class="c">terminal monitor</span></pre>
+  </div>
+
+  <div class="box warn">
+    <div class="t">debug in produzione</div>
+    <p><code>debug all</code> o <code>debug ip packet</code> senza filtro possono saturare la CPU di un router reale e farlo cadere. In Packet Tracer non succede, sul campo sì.</p>
+  </div>
+</section>
+
+<!-- ============ 14 ============ -->
+<section id="s14" class="pagebreak">
+  <h2><span class="num">14 — Esecuzione</span>10 lab a tempo</h2>
+
+  <p class="lead">Il metodo: costruisci in Packet Tracer, cronometra, rifai lo stesso lab a distanza di 3 e 7 giorni. Il tempo obiettivo è "da topologia vuota a verifica completata". Se sfori del 50%, non passare al lab successivo.</p>
+
+  <div class="tbl-wrap">
+  <table>
+    <tr><th>#</th><th>Lab</th><th>Cosa costruisci</th><th>Criterio di successo</th><th>Target</th></tr>
+    <tr><td>1</td><td>Baseline device</td><td>1 switch: hostname, secret, console, SSH, banner, SVI mgmt, salvataggio</td><td>SSH funzionante da un PC della stessa VLAN</td><td><strong>4 min</strong></td></tr>
+    <tr><td>2</td><td>VLAN + trunk</td><td>2 switch, 3 VLAN, trunk con native e allowed list</td><td>PC stessa VLAN si pingano attraverso il trunk, VLAN diverse no</td><td><strong>6 min</strong></td></tr>
+    <tr><td>3</td><td>Router-on-a-stick</td><td>Lab 2 + router con 3 subinterfacce</td><td>Ping tra VLAN diverse funzionante</td><td><strong>8 min</strong></td></tr>
+    <tr><td>4</td><td>Switch L3</td><td>Come lab 3 ma con SVI e <code>ip routing</code></td><td>Stesso risultato senza router</td><td><strong>7 min</strong></td></tr>
+    <tr><td>5</td><td>Port security + STP</td><td>Port security sticky, portfast, bpduguard, root primary forzato</td><td>Provocare err-disabled e recuperarlo</td><td><strong>7 min</strong></td></tr>
+    <tr><td>6</td><td>EtherChannel</td><td>2 link LACP fra due switch, port-channel come trunk</td><td><code>show etherchannel summary</code> mostra Po1(SU) con entrambe (P)</td><td><strong>5 min</strong></td></tr>
+    <tr><td>7</td><td>Routing statico</td><td>3 router in linea, static + default + floating static</td><td>Ping end-to-end; spegni il link primario e verifica il failover</td><td><strong>9 min</strong></td></tr>
+    <tr><td>8</td><td>OSPF single-area</td><td>3 router, OSPF area 0, router-id manuali, passive-interface, default-information originate</td><td>Tutte le adiacenze FULL, tutte le rotte O in tabella</td><td><strong>10 min</strong></td></tr>
+    <tr><td>9</td><td>DHCP + NAT</td><td>Router edge: pool DHCP, PAT su interfaccia esterna</td><td>PC prende IP e raggiunge un server "internet"; <code>show ip nat translations</code> popolata</td><td><strong>10 min</strong></td></tr>
+    <tr><td>10</td><td>ACL integrata</td><td>Topologia completa: extended ACL che permette solo HTTP/HTTPS/DNS da una VLAN, nega verso l'altra</td><td>Test positivi e negativi verificati con ping e browser</td><td><strong>12 min</strong></td></tr>
+  </table>
+  </div>
+
+  <div class="box lab">
+    <div class="t">Come si fa un lab a tempo (protocollo)</div>
+    <ol style="margin:0">
+      <li>Cronometro avviato <strong>prima</strong> di aprire il file.</li>
+      <li>Zero appunti aperti. Se ti blocchi, usa <code>?</code> nella CLI — è quello che avrai in esame.</li>
+      <li>Il lab finisce quando la <em>verifica</em> passa, non quando hai finito di digitare.</li>
+      <li>Annota il tempo e i comandi su cui ti sei bloccato. Quei comandi sono la tua lista di ripasso.</li>
+      <li>Rifallo dopo 3 giorni. Poi dopo 7. Poi dopo 21.</li>
+    </ol>
+  </div>
+
+  <div class="box lab">
+    <div class="t">Lab 11 — quello che vale doppio</div>
+    <p>Prendi un lab già funzionante, dallo a te stesso fra una settimana dopo aver introdotto <strong>3 guasti a caso</strong> (togli un <code>no shutdown</code>, cambia una native VLAN, sposta una riga di ACL, scrivi una subnet mask al posto della wildcard). Poi ripara a tempo, usando solo i comandi <code>show</code>. È l'esercizio che replica meglio la V1.1 e prepara alla V2.0.</p>
+  </div>
+</section>
+
+<!-- ============ 15 ============ -->
+<section id="s15" class="pagebreak">
+  <h2><span class="num">15 — Errori costosi</span>Trappole d'esame</h2>
+
+  <p class="lead">Elenco compilato sugli errori che ricorrono di più nelle sim. Rileggilo la sera prima.</p>
+
+  <div class="tbl-wrap">
+  <table>
+    <tr><th>Trappola</th><th>Cosa succede</th><th>Antidoto</th></tr>
+    <tr><td>Manca <code>no shutdown</code></td><td>Interfaccia router administratively down, tutto il resto sembra rotto</td><td>Dopo ogni interfaccia configurata: <code>do show ip int br</code></td></tr>
+    <tr><td>Manca <code>copy run start</code></td><td>La sim chiede esplicitamente il salvataggio: senza, punto perso anche se la config è corretta</td><td>Ultimo comando di ogni sim, sempre</td></tr>
+    <tr><td>Subnet mask al posto della wildcard</td><td>OSPF non attiva l'interfaccia; ACL filtra le reti sbagliate</td><td>Wildcard = 255.255.255.255 − subnet mask</td></tr>
+    <tr><td><code>switchport trunk allowed vlan X</code> senza <code>add</code></td><td>Sostituisce l'elenco, interrompe le VLAN esistenti</td><td>Usa <code>add</code>, poi verifica con <code>show interfaces trunk</code></td></tr>
+    <tr><td>Native VLAN diversa ai due capi</td><td>Trunk up ma traffico untagged nella VLAN sbagliata</td><td><code>show interfaces trunk</code> su entrambi gli switch</td></tr>
+    <tr><td>ACL: deny implicito dimenticato</td><td>Blocchi traffico che dovevi permettere</td><td>Chiudi con <code>permit ip any any</code> se il requisito è "nega solo X"</td></tr>
+    <tr><td>ACL: ordine delle righe</td><td>Una <code>permit</code> generica in cima annulla le deny successive</td><td>Specifico prima, generico dopo. Verifica con i <code>(matches)</code></td></tr>
+    <tr><td>ACL applicata nella direzione sbagliata</td><td>Filtra il traffico opposto a quello richiesto</td><td>in/out sono relativi <em>al router</em>, non all'utente</td></tr>
+    <tr><td><code>access-group</code> sulle VTY</td><td>Non funziona: sulle linee serve <code>access-class</code></td><td>Interfacce → access-group. Linee → access-class</td></tr>
+    <tr><td>SSH senza <code>login local</code></td><td>Connessione rifiutata</td><td>hostname + domain-name + crypto key + username + login local + transport input ssh</td></tr>
+    <tr><td>SVI down</td><td>Manca <code>no shutdown</code>, o nessuna porta attiva in quella VLAN, o la VLAN non esiste</td><td><code>show vlan brief</code> + <code>show ip int br</code></td></tr>
+    <tr><td>Switch L3 senza <code>ip routing</code></td><td>Le SVI esistono ma non instradano nulla</td><td>Primo comando su ogni switch multilayer</td></tr>
+    <tr><td>Router-ID OSPF cambiato a caldo</td><td>Il nuovo valore non si applica</td><td><code>clear ip ospf process</code></td></tr>
+    <tr><td>Ping senza <code>source</code></td><td>Test falso-positivo o falso-negativo</td><td>Usa sempre <code>ping X source gi0/0</code></td></tr>
+    <tr><td>Interfaccia OSPF resa <code>passive</code> per errore</td><td>Nessuna adiacenza sul link di transito</td><td><code>show ip protocols</code> elenca le passive</td></tr>
+    <tr><td>NAT: interfacce non marcate</td><td>Nessuna traduzione, nessun errore visibile</td><td><code>show ip nat statistics</code> mostra inside/outside</td></tr>
+    <tr><td>Uscire dalla sim senza rileggere la richiesta</td><td>Requisito secondario ignorato (es. "usa la VLAN 99 come native")</td><td>Rileggi il testo e spunta i requisiti uno a uno prima di chiudere</td></tr>
+  </table>
+  </div>
+
+  <div class="box key">
+    <div class="t">Gestione del tempo in esame</div>
+    <p>~120 minuti, ~100-120 domande, e <strong>non puoi tornare indietro</strong> sulle domande già date. Conseguenze pratiche: non lasciare nulla in bianco, e non impantanarti su una sim. Se una sim non esce in 8-9 minuti, completa ciò che sai, salva, vai avanti. Le domande a risposta multipla valgono punti come le sim ma costano 40 secondi.</p>
+  </div>
+</section>
+
+<!-- ============ 16 ============ -->
+<section id="s16" class="pagebreak">
+  <h2><span class="num">16 — Pianificazione</span>Piano 8 settimane</h2>
+
+  <p class="lead">Impostato su ~10 ore/settimana con studio serale. Ogni settimana: teoria (40%), lab (50%), domande a tempo (10%).</p>
+
+  <div class="tbl-wrap">
+  <table>
+    <tr><th>Sett.</th><th>Teoria</th><th>Lab CLI</th><th>Verifica di fine settimana</th></tr>
+    <tr><td>1</td><td>Modello OSI/TCP-IP, cavi, Ethernet, MAC, ARP, switching frame</td><td>Lab 1 (baseline). Drill CLI: help, abbreviazioni, filtri</td><td>Baseline in meno di 4 min senza appunti</td></tr>
+    <tr><td>2</td><td><strong>Subnetting IPv4</strong> — VLSM, calcolo range, broadcast</td><td>Lab 1 rifatto. Drill subnetting: 20 esercizi/giorno a tempo</td><td>Subnetting a mente in meno di 30 s per esercizio</td></tr>
+    <tr><td>3</td><td>VLAN, 802.1Q, DTP, inter-VLAN routing</td><td>Lab 2, 3, 4</td><td>Router-on-a-stick da zero in 8 min</td></tr>
+    <tr><td>4</td><td>STP/RSTP, PortFast, BPDU Guard, EtherChannel, port security</td><td>Lab 5, 6. Rifai lab 2-3</td><td>Leggere <code>show spanning-tree</code> e dire root e porta bloccata in 15 s</td></tr>
+    <tr><td>5</td><td>Routing table, AD, longest match, static, IPv6 base</td><td>Lab 7. Rifai lab 4-5</td><td>Failover con floating static dimostrato</td></tr>
+    <tr><td>6</td><td><strong>OSPFv2</strong> — adiacenze, DR/BDR, costo, LSA base</td><td>Lab 8 ripetuto 3 volte. Rifai lab 7</td><td>OSPF a 3 router in 10 min, tutte le adiacenze FULL</td></tr>
+    <tr><td>7</td><td>NAT/PAT, DHCP, NTP, Syslog, SNMP, QoS, ACL, sicurezza device, wireless</td><td>Lab 9, 10</td><td>ACL extended corretta al primo tentativo</td></tr>
+    <tr><td>8</td><td>Automation (REST, JSON, controller, Ansible/Puppet/Chef a livello concettuale), ripasso trasversale</td><td>Lab 11 (guasti iniettati). Rifai i lab più deboli</td><td>2 esami di simulazione completi a tempo pieno</td></tr>
+  </table>
+  </div>
+
+  <div class="box warn">
+    <div class="t">Dove quasi tutti sbagliano il piano</div>
+    <p>Rimandare il subnetting. È l'unico argomento che entra in <em>tutte</em> le altre aree: senza velocità nel subnetting, OSPF e ACL diventano lenti e le sim non si chiudono nei tempi. Va consolidato in settimana 2, non alla fine.</p>
+  </div>
+
+  <h3>Checklist pre-esame</h3>
+  <ul class="check">
+    <li>Configuro baseline + SSH senza consultare nulla</li>
+    <li>Subnetting e wildcard mask a mente in meno di 30 secondi</li>
+    <li>Leggo <code>show spanning-tree</code> e identifico root, RP, porta bloccata</li>
+    <li>Configuro router-on-a-stick e switch L3 senza esitazioni</li>
+    <li>OSPF a 3 router con adiacenze FULL in meno di 10 minuti</li>
+    <li>So diagnosticare un'adiacenza OSPF bloccata in INIT ed EXSTART</li>
+    <li>Scrivo una ACL extended corretta al primo tentativo, con la direzione giusta</li>
+    <li>Configuro PAT e verifico la tabella delle traduzioni</li>
+    <li>Uso <code>ping ... source</code> per ogni test di connettività</li>
+    <li>Conosco a memoria le AD: 0, 1, 20, 90, 110, 120</li>
+    <li>Ho fatto almeno 2 simulazioni complete a tempo</li>
+    <li>Data d'esame prenotata prima del 3 febbraio 2027</li>
+  </ul>
+</section>
+
+<!-- ============ 17 ============ -->
+<section id="s17" class="pagebreak">
+  <h2><span class="num">17 — Da tenere sotto mano</span>Reference card</h2>
+
+  <p class="lead">Le due pagine da stampare a parte e tenere accanto durante i lab.</p>
+
+  <h3>Comandi show — mappa diagnostica</h3>
+  <div class="tbl-wrap">
+  <table>
+    <tr><th>Domanda</th><th>Comando</th></tr>
+    <tr><td>Quali interfacce hanno IP e in che stato sono?</td><td><code>show ip interface brief</code></td></tr>
+    <tr><td>Che velocità, duplex, errori ha questa porta?</td><td><code>show interfaces gi0/1</code></td></tr>
+    <tr><td>Vista sintetica porte switch e VLAN</td><td><code>show interfaces status</code></td></tr>
+    <tr><td>Quali VLAN esistono e quali porte le usano?</td><td><code>show vlan brief</code></td></tr>
+    <tr><td>Quali trunk ci sono e cosa trasportano?</td><td><code>show interfaces trunk</code></td></tr>
+    <tr><td>Access o trunk? Native VLAN?</td><td><code>show interfaces gi0/1 switchport</code></td></tr>
+    <tr><td>Dove ha imparato questo MAC?</td><td><code>show mac address-table</code></td></tr>
+    <tr><td>Chi è la root e cosa è bloccato?</td><td><code>show spanning-tree vlan 10</code></td></tr>
+    <tr><td>Il canale aggregato si è formato?</td><td><code>show etherchannel summary</code></td></tr>
+    <tr><td>Che rotte conosce il router?</td><td><code>show ip route</code></td></tr>
+    <tr><td>Quali protocolli di routing sono attivi e con che parametri?</td><td><code>show ip protocols</code></td></tr>
+    <tr><td>Le adiacenze OSPF sono formate?</td><td><code>show ip ospf neighbor</code></td></tr>
+    <tr><td>Quali interfacce partecipano a OSPF?</td><td><code>show ip ospf interface brief</code></td></tr>
+    <tr><td>Il NAT sta traducendo?</td><td><code>show ip nat translations</code></td></tr>
+    <tr><td>Chi ha preso quale IP dal DHCP?</td><td><code>show ip dhcp binding</code></td></tr>
+    <tr><td>Quali ACL esistono e quale riga colpisce?</td><td><code>show access-lists</code></td></tr>
+    <tr><td>Quali ACL sono applicate su questa interfaccia?</td><td><code>show ip interface gi0/0</code></td></tr>
+    <tr><td>Port security ha scattato?</td><td><code>show port-security interface fa0/1</code></td></tr>
+    <tr><td>Chi c'è dall'altra parte del cavo?</td><td><code>show cdp neighbors detail</code></td></tr>
+    <tr><td>Che modello e IOS è questo device?</td><td><code>show version</code></td></tr>
+    <tr><td>L'orologio è sincronizzato?</td><td><code>show ntp status</code></td></tr>
+  </table>
+  </div>
+
+  <h3>Administrative Distance</h3>
+  <div class="tbl-wrap">
+  <table>
+    <tr><th>Sorgente</th><th>AD</th><th>Sorgente</th><th>AD</th></tr>
+    <tr><td>Connected</td><td>0</td><td>EIGRP interno</td><td>90</td></tr>
+    <tr><td>Static</td><td>1</td><td>OSPF</td><td>110</td></tr>
+    <tr><td>eBGP</td><td>20</td><td>RIP</td><td>120</td></tr>
+    <tr><td>EIGRP summary</td><td>5</td><td>Sconosciuto / inutilizzabile</td><td>255</td></tr>
+  </table>
+  </div>
+
+  <h3>Wildcard mask di riferimento</h3>
+  <div class="tbl-wrap">
+  <table>
+    <tr><th>CIDR</th><th>Subnet mask</th><th>Wildcard</th><th>Host utili</th></tr>
+    <tr><td>/24</td><td>255.255.255.0</td><td>0.0.0.255</td><td>254</td></tr>
+    <tr><td>/25</td><td>255.255.255.128</td><td>0.0.0.127</td><td>126</td></tr>
+    <tr><td>/26</td><td>255.255.255.192</td><td>0.0.0.63</td><td>62</td></tr>
+    <tr><td>/27</td><td>255.255.255.224</td><td>0.0.0.31</td><td>30</td></tr>
+    <tr><td>/28</td><td>255.255.255.240</td><td>0.0.0.15</td><td>14</td></tr>
+    <tr><td>/29</td><td>255.255.255.248</td><td>0.0.0.7</td><td>6</td></tr>
+    <tr><td>/30</td><td>255.255.255.252</td><td>0.0.0.3</td><td>2</td></tr>
+    <tr><td>/16</td><td>255.255.0.0</td><td>0.0.255.255</td><td>65534</td></tr>
+  </table>
+  </div>
+
+  <h3>Porte da conoscere</h3>
+  <div class="tbl-wrap">
+  <table>
+    <tr><th>Servizio</th><th>Porta</th><th>Servizio</th><th>Porta</th></tr>
+    <tr><td>FTP</td><td>20/21 TCP</td><td>DNS</td><td>53 TCP/UDP</td></tr>
+    <tr><td>SSH</td><td>22 TCP</td><td>DHCP</td><td>67/68 UDP</td></tr>
+    <tr><td>Telnet</td><td>23 TCP</td><td>TFTP</td><td>69 UDP</td></tr>
+    <tr><td>SMTP</td><td>25 TCP</td><td>HTTP</td><td>80 TCP</td></tr>
+    <tr><td>NTP</td><td>123 UDP</td><td>HTTPS</td><td>443 TCP</td></tr>
+    <tr><td>SNMP</td><td>161/162 UDP</td><td>Syslog</td><td>514 UDP</td></tr>
+  </table>
+  </div>
+
+  <h3>Sequenza di emergenza — "non funziona niente"</h3>
+  <div class="term">
+    <div class="term-head"><span>i sei comandi da lanciare in ordine</span><span class="mode m-priv">privileged</span></div>
+<pre><span class="p">#</span> <span class="c">show ip interface brief</span>          <span class="n">! 1. i link sono su? gli IP ci sono?</span>
+<span class="p">#</span> <span class="c">show vlan brief</span>                  <span class="n">! 2. le porte sono nella VLAN giusta?</span>
+<span class="p">#</span> <span class="c">show interfaces trunk</span>            <span class="n">! 3. i trunk trasportano le VLAN?</span>
+<span class="p">#</span> <span class="c">show ip route</span>                    <span class="n">! 4. esiste una rotta verso la destinazione?</span>
+<span class="p">#</span> <span class="c">show access-lists</span>                <span class="n">! 5. c'è un filtro che blocca?</span>
+<span class="p">#</span> <span class="c">ping X.X.X.X source gi0/0</span>        <span class="n">! 6. test dalla sorgente corretta</span></pre>
+  </div>
+
+  <div class="box key">
+    <div class="t">Ultima cosa</div>
+    <p>Se dovessi ridurre tutta questa guida a una frase operativa: <strong>configura, poi verifica con uno show, sempre, prima di passare al comando successivo</strong>. Chi configura dieci righe e poi controlla, in esame passa il tempo a cercare dove ha sbagliato.</p>
+  </div>
+</section>
+
+<footer style="border-top:2px solid var(--ink);padding-top:1rem;font-size:.78rem;color:var(--ink-3);font-family:var(--mono)">
+  Guida operativa Cisco IOS CLI · CCNA 200-301 v1.1 · compilata 12/08/2026 · documento offline, nessuna dipendenza esterna.<br>
+  Le date di transizione a V2.0 e i pesi dei domini vanno confermati sulla pagina ufficiale Cisco "Exam Topics" prima della prenotazione.
+</footer>
+
+</main>
+</div>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  var btn  = document.getElementById('themeBtn');
+  function apply(mode){
+    root.setAttribute('data-theme', mode);
+    btn.textContent = (mode === 'dark') ? 'Tema chiaro' : 'Tema scuro';
+    btn.setAttribute('aria-pressed', mode === 'dark' ? 'true' : 'false');
+  }
+  apply(root.getAttribute('data-theme') || 'light');
+  btn.addEventListener('click', function(){
+    apply(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+  /* Segue il tema di sistema finche' non lo si cambia a mano */
+  var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  if(mq && mq.addEventListener){
+    mq.addEventListener('change', function(e){
+      if(!btn.dataset.manual) apply(e.matches ? 'dark' : 'light');
+    });
+  }
+  btn.addEventListener('click', function(){ btn.dataset.manual = '1'; });
+})();
+
+/* Consultazione offline sul telefono. Si registra solo su http/https:
+   aperto come file locale non fa nulla e non genera errori. */
+if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('sw.js').catch(function(){});
+  });
+}
+</script>
+</body>
+</html>
